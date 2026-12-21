@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex sn-article"] 1797880132.23644 "sn-article.aux" "sn-article.bbl" "sn-article" 1797880134.63828 0
+["bibtex sn-article"] 1797880132.23644 "sn-article.aux" "sn-article.bbl" "sn-article" 1797880684.75 0
   "./sn-bibliography.bib" 1797816133 8323 102274cfe8a7b2b3c4f1fc354e6d1e70 ""
   "./sn-mathphys-num.bst" 1797287880 64166 9adad5d5c1e00c8b866e91fad1a03aa0 ""
-  "sn-article.aux" 1797880133 15127 fa5537a50e902d037a217d0dc147fc59 "pdflatex"
+  "sn-article.aux" 1797880683 15127 fa5537a50e902d037a217d0dc147fc59 "pdflatex"
   (generated)
   "sn-article.bbl"
   "sn-article.blg"
   (rewritten before read)
-["pdflatex"] 1797880132.63859 "c:/Users/richa/Desktop/UNAMBA/SEMESTRES/SEMESTRE VIII/FUNDAMENTOS DE IA/INVESTIGACION/CODIGO/paper/sn-article.tex" "sn-article.pdf" "sn-article" 1797880134.63891 0
+["pdflatex"] 1797880683.12333 "c:/Users/richa/Desktop/UNAMBA/SEMESTRES/SEMESTRE VIII/FUNDAMENTOS DE IA/INVESTIGACION/CODIGO/paper/sn-article.tex" "sn-article.pdf" "sn-article" 1797880684.75062 0
   "C:/Users/richa/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1785942310 83609 ebbc432e6cbbb238d39535255db2c8bd ""
   "C:/Users/richa/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1777476426 13350272 50e22982dee6cac01b5e1d0c0821df1e ""
   "C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -166,7 +166,7 @@
   "C:/Users/richa/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/richa/AppData/Local/Programs/MiKTeX/tex/latex/wrapfig/wrapfig.sty" 1044403200 26220 3701aebf80ccdef248c0c20dd062fea9 ""
   "C:/Users/richa/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty" 1641733940 4675 e4b8c405820368c2dfb03526e16d725a ""
-  "c:/Users/richa/Desktop/UNAMBA/SEMESTRES/SEMESTRE VIII/FUNDAMENTOS DE IA/INVESTIGACION/CODIGO/paper/sn-article.tex" 1797880129 34772 e87b940eb06f46c80e9538071fa9879c ""
+  "c:/Users/richa/Desktop/UNAMBA/SEMESTRES/SEMESTRE VIII/FUNDAMENTOS DE IA/INVESTIGACION/CODIGO/paper/sn-article.tex" 1797880681 35073 8eced4a5667aef9bcd9d734b60bcc35a ""
   "figures/aprendizaje.pdf" 1797815419 41830 f8022307b38f0ea68461dcbf25257e28 ""
   "figures/distribucion.pdf" 1797815418 45002 e768dacb8d812b5727d73e76513d51ee ""
   "figures/escenas.pdf" 1797815424 6117785 af603b20704cf40824c430c1b3b294da ""
@@ -175,10 +175,10 @@
   "figures/precision.pdf" 1797815420 35921 28e135d2309feda90c23a2e0d3e631ec ""
   "figures/protocolo.pdf" 1797815419 40714 978ac0256e4d64fb66387e698fbfc5bf ""
   "figures/secuencias.pdf" 1797815421 36122 ec8e77733a1b84626fff2e5c40f38ebe ""
-  "sn-article.aux" 1797880133 15127 fa5537a50e902d037a217d0dc147fc59 "pdflatex"
-  "sn-article.bbl" 1797880132 14110 4ab628dec55e4e0d485ee963a3adb5ff "bibtex sn-article"
-  "sn-article.out" 1797880133 3951 e6fb95a597142ac694e12e86ce8cb796 "pdflatex"
-  "sn-article.tex" 1797880129 34772 e87b940eb06f46c80e9538071fa9879c ""
+  "sn-article.aux" 1797880683 15127 fa5537a50e902d037a217d0dc147fc59 "pdflatex"
+  "sn-article.bbl" 1797880639 14110 4ab628dec55e4e0d485ee963a3adb5ff "bibtex sn-article"
+  "sn-article.out" 1797880683 3951 e6fb95a597142ac694e12e86ce8cb796 "pdflatex"
+  "sn-article.tex" 1797880681 35073 8eced4a5667aef9bcd9d734b60bcc35a ""
   "sn-jnl.cls" 1797287880 55857 7d4515312123fd1744517a7415d792ff ""
   (generated)
   "sn-article.aux"

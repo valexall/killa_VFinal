@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  21 DEC 2026 14:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.29)  21 DEC 2026 14:18
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -590,8 +590,8 @@ Package: xurl 2022/01/09 v 0.10 modify URL breaks
 ) (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
 Package: placeins 2005/04/18  v 2.2
 )
-Package hyperref Info: Option `hypertexnames' set `false' on input line 19.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 23.
+Package hyperref Info: Option `hypertexnames' set `false' on input line 27.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 31.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
@@ -605,24 +605,24 @@ Package babel Info: 'spanish' activates 'spanish' shorthands.
 )
 \openout1 = `sn-article.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 31.
+LaTeX Font Info:    ... okay on input line 31.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -678,12 +678,12 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \S on input line 23.
-LaTeX Font Info:    Redeclaring symbol font `AMSa' on input line 23.
+LaTeX Info: Redefining \S on input line 31.
+LaTeX Font Info:    Redeclaring symbol font `AMSa' on input line 31.
 LaTeX Font Info:    Overwriting symbol font `AMSa' in version `normal'
-(Font)                  U/msa/m/n --> U/msa/m/n on input line 23.
+(Font)                  U/msa/m/n --> U/msa/m/n on input line 31.
 LaTeX Font Info:    Overwriting symbol font `AMSa' in version `bold'
-(Font)                  U/msa/m/n --> U/msa/m/n on input line 23.
+(Font)                  U/msa/m/n --> U/msa/m/n on input line 31.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty
 Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
@@ -691,183 +691,132 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package color Info: Driver file: pdftex.def on input line 149.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 23.
+Package hyperref Info: Link coloring ON on input line 31.
  (sn-article.out) (sn-article.out)
 \@outlinefile=\write3
 \openout3 = `sn-article.out'.
 
-LaTeX Info: Redefining \. on input line 23.
-LaTeX Info: Redefining \% on input line 23.
-LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 40.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 40.
+LaTeX Info: Redefining \. on input line 31.
+LaTeX Info: Redefining \% on input line 31.
+LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 48.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 48.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 40.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 48.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 40.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 48.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 40.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 48.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12.045> on input line 40.
+(Font)              <12.045> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8.43146> on input line 40.
+(Font)              <8.43146> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6.02249> on input line 40.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
+(Font)              <6.02249> on input line 48.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 48.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 40.
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <11.04124> on input line 40.
+(Font)              <11.04124> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.72884> on input line 40.
+(Font)              <7.72884> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5.52061> on input line 40.
-LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 40.
+(Font)              <5.52061> on input line 48.
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9.03374> on input line 40.
+(Font)              <9.03374> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6.32358> on input line 40.
+(Font)              <6.32358> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <4.51686> on input line 40.
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 40.
+(Font)              <4.51686> on input line 48.
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.03749> on input line 40.
+(Font)              <10.03749> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.0262> on input line 40.
+(Font)              <7.0262> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5.01874> on input line 40.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
+(Font)              <5.01874> on input line 48.
  [1
 
-{C:/Users/richa/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [2]
+{C:/Users/richa/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] [2]
 <figures/fuentes.pdf, id=124, 439.04024pt x 118.15956pt>
 File: figures/fuentes.pdf Graphic file (type pdf)
 <use figures/fuentes.pdf>
-Package pdftex.def Info: figures/fuentes.pdf  used on input line 67.
+Package pdftex.def Info: figures/fuentes.pdf  used on input line 75.
 (pdftex.def)             Requested size: 372.0pt x 100.11696pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [3{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc} <./figures/fuentes.pdf>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 91.
+(Font)              <9> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 91.
+(Font)              <7> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 91.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 105.
+(Font)              <5> on input line 99.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 113.
  (C:\Users\richa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 <figures/protocolo.pdf, id=163, 456.02371pt x 210.30571pt>
 File: figures/protocolo.pdf Graphic file (type pdf)
 <use figures/protocolo.pdf>
-Package pdftex.def Info: figures/protocolo.pdf  used on input line 109.
+Package pdftex.def Info: figures/protocolo.pdf  used on input line 117.
 (pdftex.def)             Requested size: 372.0pt x 171.5629pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [4]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [5 <./figures/protocolo.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+ [4] [5 <./figures/protocolo.pdf>] [6{C:/Users/richa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
 <figures/distribucion.pdf, id=247, 449.9287pt x 161.7153pt>
 File: figures/distribucion.pdf Graphic file (type pdf)
 <use figures/distribucion.pdf>
-Package pdftex.def Info: figures/distribucion.pdf  used on input line 183.
+Package pdftex.def Info: figures/distribucion.pdf  used on input line 191.
 (pdftex.def)             Requested size: 372.0pt x 133.71039pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [7 <./figures/distribucion.pdf>]
 <figures/aprendizaje.pdf, id=273, 444.09775pt x 417.03769pt>
 File: figures/aprendizaje.pdf Graphic file (type pdf)
 <use figures/aprendizaje.pdf>
-Package pdftex.def Info: figures/aprendizaje.pdf  used on input line 212.
+Package pdftex.def Info: figures/aprendizaje.pdf  used on input line 220.
 (pdftex.def)             Requested size: 372.0pt x 349.32928pt.
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 223.
+LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 231.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8.03> on input line 223.
+(Font)              <8.03> on input line 231.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5.62097> on input line 223.
+(Font)              <5.62097> on input line 231.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <4.015> on input line 223.
+(Font)              <4.015> on input line 231.
 <figures/precision.pdf, id=276, 441.86388pt x 182.57811pt>
 File: figures/precision.pdf Graphic file (type pdf)
 <use figures/precision.pdf>
-Package pdftex.def Info: figures/precision.pdf  used on input line 239.
+Package pdftex.def Info: figures/precision.pdf  used on input line 247.
 (pdftex.def)             Requested size: 372.0pt x 153.71558pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9 <./figures/aprendizaje.pdf>]
+ [8] [9 <./figures/aprendizaje.pdf>]
 <figures/matrices.pdf, id=316, 458.36252pt x 113.7784pt>
 File: figures/matrices.pdf Graphic file (type pdf)
 <use figures/matrices.pdf>
-Package pdftex.def Info: figures/matrices.pdf  used on input line 249.
+Package pdftex.def Info: figures/matrices.pdf  used on input line 257.
 (pdftex.def)             Requested size: 372.0pt x 92.34401pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [10 <./figures/precision.pdf> <./figures/matrices.pdf>]
 <figures/secuencias.pdf, id=384, 431.36986pt x 205.3139pt>
 File: figures/secuencias.pdf Graphic file (type pdf)
 <use figures/secuencias.pdf>
-Package pdftex.def Info: figures/secuencias.pdf  used on input line 261.
+Package pdftex.def Info: figures/secuencias.pdf  used on input line 269.
 (pdftex.def)             Requested size: 372.0pt x 177.06464pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [11 <./figures/secuencias.pdf>]
 <figures/escenas.pdf, id=413, 441.37808pt x 501.50888pt>
 File: figures/escenas.pdf Graphic file (type pdf)
 <use figures/escenas.pdf>
-Package pdftex.def Info: figures/escenas.pdf  used on input line 288.
+Package pdftex.def Info: figures/escenas.pdf  used on input line 296.
 (pdftex.def)             Requested size: 357.1225pt x 405.77614pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [12 <./figures/escenas.pdf>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [13] (sn-article.bbl
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [14]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [15]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [16])
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [17] (sn-article.aux
+ [12 <./figures/escenas.pdf>] [13] (sn-article.bbl [14] [15] [16]) [17] (sn-article.aux
 LaTeX Info: Redefining \. on input line 14.
 LaTeX Info: Redefining \% on input line 14.
 )
@@ -879,10 +828,10 @@ Package rerunfilecheck Info: File `sn-article.out' has not changed.
 (rerunfilecheck)             Checksum: E6FB95A597142AC694E12E86CE8CB796;3951.
  ) 
 Here is how much of TeX's memory you used:
- 14001 strings out of 467691
- 221522 string characters out of 5414987
- 661062 words of memory out of 5000000
- 42708 multiletter control sequences out of 15000+600000
+ 14002 strings out of 467691
+ 221540 string characters out of 5414987
+ 660981 words of memory out of 5000000
+ 42709 multiletter control sequences out of 15000+600000
  788843 words of font info for 162 fonts, out of 8000000 for 9000
  1151 hyphenation exceptions out of 8191
  90i,11n,93p,1493b,684s stack positions out of 10000i,1000n,20000p,200000b,200000s

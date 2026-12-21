@@ -13,6 +13,14 @@
   \renewcommand{\keywordname}{Palabras clave}%
 }
 \makeatletter
+% El estilo headings de sn-jnl crea cajas vacías con espacio vertical negativo.
+% Conservar sus pies numerados y dejar los encabezados realmente vacíos.
+\let\snOriginalHeadings\ps@headings
+\def\ps@headings{%
+  \snOriginalHeadings
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty}
+\pagestyle{headings}
 \def\au@and{\ifnum\punctcount=2\ y\else\unskip, \advance\punctcount by -1 \fi}
 \makeatother
 \hypersetup{hypertexnames=false,bookmarksdepth=2,pdftitle={Generalización de YOLO26s para detectar baches en Abancay, Perú},
