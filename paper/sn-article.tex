@@ -25,14 +25,13 @@
 \title[Generalización de YOLO26s en Abancay]{Evaluación de la capacidad de generalización de YOLO26s entrenado con diferentes conjuntos de datos para la detección de baches en vías urbanas de Abancay, Perú}
 \author{\fnm{Richard Valentin} \sur{Arenaza Ccaccya}\textsuperscript{*}}
 \author{\fnm{Yerymay} \sur{Rayme Pimentel}}
-\affil{\orgname{Universidad Nacional Micaela Bastidas de Apurímac},
+\affil{\orgdiv{Escuela Académico Profesional de Ingeniería Informática y Sistemas, Facultad de Ingeniería},
+\orgname{Universidad Nacional Micaela Bastidas de Apurímac},
 \orgaddress{\city{Abancay}, \country{Perú}}.\par
 \smallskip *Correspondencia\enspace\href{mailto:231155@unamba.edu.pe}{231155@unamba.edu.pe}\par
-Segundo autor\enspace\href{mailto:222187@unamba.edu.pe}{222187@unamba.edu.pe}\par
-
+Yerymay Rayme Pimentel\enspace\href{mailto:222187@unamba.edu.pe}{222187@unamba.edu.pe}\par
 ORCID de Richard Valentin Arenaza Ccaccya\enspace
 \href{https://orcid.org/0009-0004-3949-9969}{0009-0004-3949-9969}}
-% Por confirmar: unidad académica, autor de correspondencia y contribuciones.
 
 \abstract{Las fotografías disponibles para entrenar detectores de baches suelen diferir de las que se obtienen en una inspección local. Evaluamos cómo varió la detección en Abancay, Perú, al entrenar YOLO26s con fotografías de distinta procedencia. A partir de los mismos pesos preentrenados, ajustamos cuatro modelos con Baches-Carreteras, HRP4K, una colección local de 70 fotografías de entrenamiento y la combinación de las tres fuentes. Reservamos diez secuencias locales para una prueba común con 88 fotografías y 160 anotaciones. El modelo combinado alcanzó una precisión media de 30,59\,\% al promediar diez umbrales de intersección sobre unión entre 0,50 y 0,95. Le siguieron el modelo local (28,38\,\%), Baches-Carreteras (22,31\,\%) y HRP4K (4,79\,\%). Con una confianza de 0,25 y un solapamiento mínimo de 0,50, el combinado localizó 99 instancias y produjo 74 falsas detecciones. El modelo local obtuvo la mayor precisión (63,00\,\%), con 63 aciertos y 37 falsas detecciones. Al excluir por turno cada secuencia de prueba, la ventaja del combinado sobre el local en F1 osciló entre 7,66 y 16,14 puntos porcentuales. En estas fotografías, combinar fuentes redujo las omisiones a costa de duplicar las falsas detecciones. La ausencia de escenas locales sin baches limita la estimación de la carga de revisión en recorridos urbanos completos.}
 
@@ -323,6 +322,9 @@ Para determinar si esa ventaja se mantiene en una inspección urbana, la siguien
 \backmatter
 \section*{Declaraciones}
 
+\bmhead{Contribuciones de los autores}
+Richard Valentin Arenaza Ccaccya ejecutó las cuatro pruebas experimentales. Ambos autores contribuyeron por igual a las demás etapas de la investigación y a la redacción del manuscrito.
+
 \bmhead{Financiación}
 La presente investigación no recibió financiación externa.
 
@@ -338,7 +340,6 @@ El archivo \texttt{Material\_suplementario.zip} reúne configuraciones, historia
 \bmhead{Asistencia tecnológica}
 Se corrigieron manualmente en Roboflow las etiquetas propuestas por inteligencia artificial. ChatGPT y Codex (OpenAI) asistieron en la programación, la verificación de resultados, las figuras, la búsqueda bibliográfica y la redacción.
 
-% Incorporar la declaración de contribuciones al confirmar las funciones de cada autor.
 \setlength{\bibsep}{0.70em plus 0.05em minus 0.10em}
 \interlinepenalty=10000
 \bibliography{sn-bibliography}
