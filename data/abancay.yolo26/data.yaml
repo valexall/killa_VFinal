@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['bache']
+
+roboflow:
+  workspace: richards-workspace-qqusl
+  project: abancay
+  version: dataset
+  license: Platform Dataset License 1.0
+  url: https://universe.roboflow.com/richards-workspace-qqusl/abancay/dataset/dataset

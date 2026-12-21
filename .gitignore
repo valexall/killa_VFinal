@@ -19,7 +19,9 @@ runs/
 wandb/
 
 # Datasets, modelos y artefactos generados
-/data/
+/data/*
+!/data/abancay.yolo26/
+/data/abancay.yolo26/**/*.cache
 /artifacts/
 /inference_graph/
 *.pt
