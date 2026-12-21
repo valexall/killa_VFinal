@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{10}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -44,6 +44,24 @@
 \csname PreBibitemsHook\endcsname
 
 %%% 1
+\bibitem[\protect\citeauthoryear{Maeda et~al.}{2018}]{Maeda_2018}
+\begin{barticle}
+\bauthor{\bsnm{Maeda}, \binits{H.}},
+\bauthor{\bsnm{Sekimoto}, \binits{Y.}},
+\bauthor{\bsnm{Seto}, \binits{T.}},
+\bauthor{\bsnm{Kashiyama}, \binits{T.}},
+\bauthor{\bsnm{Omata}, \binits{H.}}:
+\batitle{Road damage detection and classification using deep neural networks
+  with smartphone images}.
+\bjtitle{Computer-Aided Civil and Infrastructure Engineering}
+\bvolume{33}(\bissue{12}),
+\bfpage{1127}--\blpage{1141}
+(\byear{2018})
+\doiurl{10.1111/mice.12387}
+\end{barticle}
+\endbibitem
+
+%%% 2
 \bibitem[\protect\citeauthoryear{Hou et~al.}{2024}]{Hou_2024}
 \begin{barticle}
 \bauthor{\bsnm{Hou}, \binits{Y.}},
@@ -62,7 +80,7 @@
 \end{barticle}
 \endbibitem
 
-%%% 2
+%%% 3
 \bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO26_doc}
 \begin{botherref}
 \oauthor{\bsnm{{Ultralytics}}}:
@@ -72,7 +90,7 @@ Consulta del 16 de diciembre de 2026.
 \end{botherref}
 \endbibitem
 
-%%% 3
+%%% 4
 \bibitem[\protect\citeauthoryear{Arya et~al.}{2024}]{Arya_2024_RDD2022}
 \begin{barticle}
 \bauthor{\bsnm{Arya}, \binits{D.}},
@@ -90,22 +108,23 @@ Consulta del 16 de diciembre de 2026.
 \end{barticle}
 \endbibitem
 
-%%% 4
-\bibitem[\protect\citeauthoryear{Zeng and Zhong}{2024}]{Zeng_2024}
+%%% 5
+\bibitem[\protect\citeauthoryear{Wu et~al.}{2025}]{Wu_2025}
 \begin{barticle}
-\bauthor{\bsnm{Zeng}, \binits{J.}},
-\bauthor{\bsnm{Zhong}, \binits{H.}}:
-\batitle{{YOLOv8-PD}: an improved road damage detection algorithm based on
-  {YOLOv8n} model}.
+\bauthor{\bsnm{Wu}, \binits{C.}},
+\bauthor{\bsnm{Ye}, \binits{M.}},
+\bauthor{\bsnm{Li}, \binits{H.}},
+\bauthor{\bsnm{Zhang}, \binits{J.}}:
+\batitle{Object detection model design for tiny road surface damage}.
 \bjtitle{Scientific Reports}
-\bvolume{14}(\bissue{1}),
-\bfpage{12052}
-(\byear{2024})
-\doiurl{10.1038/s41598-024-62933-z}
+\bvolume{15}(\bissue{1}),
+\bfpage{11032}
+(\byear{2025})
+\doiurl{10.1038/s41598-025-95502-z}
 \end{barticle}
 \endbibitem
 
-%%% 5
+%%% 6
 \bibitem[\protect\citeauthoryear{Chen et~al.}{2026}]{Chen_HRP4K}
 \begin{barticle}
 \bauthor{\bsnm{Chen}, \binits{H.}},
@@ -122,7 +141,7 @@ Consulta del 16 de diciembre de 2026.
 \end{barticle}
 \endbibitem
 
-%%% 6
+%%% 7
 \bibitem[\protect\citeauthoryear{Studer et~al.}{2021}]{Studer_2021}
 \begin{barticle}
 \bauthor{\bsnm{Studer}, \binits{S.}},
@@ -142,7 +161,7 @@ Consulta del 16 de diciembre de 2026.
 \end{barticle}
 \endbibitem
 
-%%% 7
+%%% 8
 \bibitem[\protect\citeauthoryear{{Duranishhh}}{}]{Duranishhh_Baches}
 \begin{botherref}
 \oauthor{\bsnm{{Duranishhh}}}:
@@ -154,62 +173,24 @@ Consultado el 7 de diciembre de 2026. Im{\'a}genes y etiquetas redistribuidas
 \end{botherref}
 \endbibitem
 
-%%% 8
+%%% 9
+\bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO_formato}
+\begin{botherref}
+\oauthor{\bsnm{{Ultralytics}}}:
+Object Detection Datasets Overview.
+Formato de las anotaciones de detecci{\'o}n. Consulta del 16 de diciembre de
+  2026.
+\url{https://docs.ultralytics.com/datasets/detect/}
+\end{botherref}
+\endbibitem
+
+%%% 10
 \bibitem[\protect\citeauthoryear{{scikit-learn developers}}{}]{Grupos}
 \begin{botherref}
 \oauthor{\bsnm{{scikit-learn developers}}}:
 Cross-validation: evaluating estimator performance.
 Secci{\'o}n sobre datos agrupados. Consulta del 16 de diciembre de 2026.
 \url{https://scikit-learn.org/stable/modules/cross_validation.html}
-\end{botherref}
-\endbibitem
-
-%%% 9
-\bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO_aug}
-\begin{botherref}
-\oauthor{\bsnm{{Ultralytics}}}:
-{YOLO} Data Augmentation Guide.
-Consulta del 16 de diciembre de 2026.
-\url{https://docs.ultralytics.com/guides/yolo-data-augmentation/}
-\end{botherref}
-\endbibitem
-
-%%% 10
-\bibitem[\protect\citeauthoryear{Everingham et~al.}{2010}]{Everingham_2010}
-\begin{barticle}
-\bauthor{\bsnm{Everingham}, \binits{M.}},
-\bauthor{\bsnm{Van~Gool}, \binits{L.}},
-\bauthor{\bsnm{Williams}, \binits{C.K.I.}},
-\bauthor{\bsnm{Winn}, \binits{J.}},
-\bauthor{\bsnm{Zisserman}, \binits{A.}}:
-\batitle{The {Pascal} visual object classes ({VOC}) challenge}.
-\bjtitle{International Journal of Computer Vision}
-\bvolume{88}(\bissue{2}),
-\bfpage{303}--\blpage{338}
-(\byear{2010})
-\doiurl{10.1007/s11263-009-0275-4}
-\end{barticle}
-\endbibitem
-
-%%% 11
-\bibitem[\protect\citeauthoryear{{COCO}}{}]{COCO_Evaluacion}
-\begin{botherref}
-\oauthor{\bsnm{{COCO}}}:
-Detection Evaluation.
-Documentaci{\'o}n oficial del protocolo de evaluaci{\'o}n de detecci{\'o}n.
-Versi{\'o}n en l{\'i}nea del protocolo con umbrales IoU 0.50:0.05:0.95.
-  Consultado el 7 de diciembre de 2026.
-\url{https://cocodataset.org/dataset/detection-eval.htm}
-\end{botherref}
-\endbibitem
-
-%%% 12
-\bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO_metrics}
-\begin{botherref}
-\oauthor{\bsnm{{Ultralytics}}}:
-{YOLO} Performance Metrics.
-Consulta del 16 de diciembre de 2026.
-\url{https://docs.ultralytics.com/guides/yolo-performance-metrics/}
 \end{botherref}
 \endbibitem
 

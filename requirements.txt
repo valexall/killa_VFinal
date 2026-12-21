@@ -12,9 +12,11 @@ ml-dtypes==0.3.2
 # TensorFlow 2.16.2 en Python 3.12 exige NumPy >=1.26 y <2.
 numpy==1.26.4
 opencv-python==4.11.0.86
+pandas==2.2.3
 Pillow==13.0.0
 protobuf==4.25.9
 PyYAML==6.0.3
+seaborn==0.13.2
 tensorboard==2.16.2
 tensorflow==2.16.2
 torch==2.14.1+cu126
