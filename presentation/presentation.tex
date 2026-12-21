@@ -1,0 +1,398 @@
+% pdfLaTeX, BibTeX, pdfLaTeX twice. See speaker_notes.tex for the rehearsal guide.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,booktabs,array,pgfplots}
+\pgfplotsset{compat=1.17}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{bibliography item}[text]
+\definecolor{Ink}{HTML}{102D46}
+\definecolor{Muted}{HTML}{425D70}
+\definecolor{Teal}{HTML}{006E66}
+\definecolor{Soft}{HTML}{A6E9D9}
+\definecolor{BC}{HTML}{28649C}
+\definecolor{HR}{HTML}{B34B16}
+\definecolor{Local}{HTML}{75468B}
+\definecolor{Warm}{HTML}{AC4518}
+\definecolor{Sun}{HTML}{FFDF42}
+\definecolor{Aqua}{HTML}{47F7F6}
+\definecolor{Grid}{HTML}{D6E0E5}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{bibliography entry author}{fg=Ink}
+\setbeamercolor{bibliography entry title}{fg=Teal}
+\setbeamercolor{bibliography entry note}{fg=Muted}
+\setbeamercolor{bibliography entry location}{fg=Muted}
+\author{Richard Valentin Arenaza Ccaccya and Yerymay Rayme Pimentel}
+\title{Generalization of YOLO26s for Urban Pothole Detection in Abancay, Peru}
+\institute{Universidad Nacional Micaela Bastidas de Apurímac}
+\date{2026}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\key}[1]{{\color{Teal}\bfseries #1}}
+\newcommand{\bigval}[1]{{\sz{24}{26}\bfseries\color{Teal}#1}}
+\newcommand{\smallcopy}{\sz{9}{11.5}}
+\newcommand{\txt}[4]{\node[anchor=north west,inner sep=0pt,outer sep=0pt,text width=#3cm,align=left] at (#1,#2) {\raggedright #4\par};}
+\newcommand{\rightnum}[3]{\node[anchor=east,inner sep=0pt] at (#1,#2) {#3};}
+\newcommand{\lbl}[3]{\node[anchor=west,inner sep=0pt] at (#1,#2) {#3};}
+\newcommand{\midlbl}[3]{\node[anchor=center,inner sep=0pt] at (#1,#2) {#3};}
+\newcommand{\panel}[3]{\lbl{#1}{#2}{\bfseries\sz{10}{12}#3}}
+% All slide coordinates are in cm, measured from the top left of a 16 x 9 cm canvas.
+\newcommand{\canvas}{\begin{tikzpicture}[overlay,remember picture]
+\begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]}
+\newcommand{\done}{\end{scope}\end{tikzpicture}}
+\newcommand{\head}[2]{\canvas
+\txt{.72}{.54}{14.7}{\bfseries\sz{16}{18}#1}
+\lbl{.73}{8.53}{\sz{7.3}{8}\color{Muted}#2}
+\rightnum{15.26}{8.53}{\sz{7.4}{8}\color{Muted}\insertsectionhead\hspace{.34cm}\color{Ink}\bfseries
+\ifnum\value{framenumber}<14 \insertframenumber/13\else A\the\numexpr\value{framenumber}-13\relax\fi}}
+\newcommand{\sub}[1]{\txt{.74}{1.45}{14.55}{\sz{10.5}{13}\color{Muted}#1}}
+\newcommand{\boxmark}[5]{\draw[line width=1.9pt,black!85] (#2,#3) rectangle (#4,#5);
+\draw[line width=1.05pt,#1] (#2,#3) rectangle (#4,#5);}
+\input{figures/coordinates.tex}
+% Photo number, position x/y, viewport w/h, photo width, normalized offsets x/y, annotations.
+\newcommand{\photo}[9]{\begin{scope}[shift={(#2,#3)}]
+\clip (0,0) rectangle (#4,#5);
+\pgfmathsetmacro{\ph}{#6*(#1==5 ? 4624/3472 : 3472/4624)}
+\begin{scope}[shift={({-#7*#6},{-#8*\ph})}]
+\node[anchor=north west,inner sep=0pt,outer sep=0pt] at (0,0) {\includegraphics[width=#6cm]{figures/abancay-#1.jpg}};
+\begin{scope}[x=#6cm,y=-\ph cm]#9\end{scope}
+\end{scope}\end{scope}}
+\newcommand{\pred}[1]{\csname #1\endcsname}
+\hyphenpenalty=10000
+\begin{document}
+\section{Motivation}
+\begin{frame}[plain]
+\canvas
+\fill[Ink] (0,0) rectangle (16,9);
+\photo{72}{8.53}{0}{7.47}{9}{12.04}{.252}{0}{}
+\txt{.72}{.72}{7.55}{\color{Soft}\sz{9}{11}\bfseries Foundations of Artificial Intelligence}
+\txt{.70}{1.45}{7.68}{\color{white}\sz{17.4}{19.6}\bfseries
+Generalization of\\YOLO26s for Urban\\Pothole Detection in\\Abancay, Peru}
+\txt{.73}{4.48}{7.14}{\sz{11}{13.5}\color{Soft}Evaluating the impact of different\\training datasets}
+\txt{.73}{5.96}{7.63}{\color{white}\sz{10}{13}\bfseries Richard Valentin Arenaza Ccaccya\\Yerymay Rayme Pimentel}
+\txt{.73}{7.24}{7.63}{\color{white}\sz{8.25}{10.2}Universidad Nacional Micaela Bastidas de Apurímac\\School of Computer and Systems Engineering\\\href{mailto:231155@unamba.edu.pe}{231155@unamba.edu.pe}}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{Why pothole detection matters}{Road damage studies [1, 2] and the Abancay municipal report [3]}
+\photo{53}{.73}{1.74}{7.95}{5.97}{7.96}{0}{0}{\pred{gt53}}
+\txt{.73}{7.83}{8}{\sz{8}{9}\color{Muted}Abancay, November 2026. Yellow boxes mark four potholes.}
+\txt{9.22}{1.93}{6.05}{\key{International research}\par\smallskip
+The RDD2022 dataset includes 47,420 road images from six countries.}
+\txt{9.22}{4.03}{6.05}{\key{Peru}\par\smallskip
+Researchers in Lima tested three models on local road photos.}
+\txt{9.22}{6.09}{6.05}{\key{Abancay}\par\smallskip
+In July 2025, the city reported pothole repairs on Las Malvinas Avenue.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\canvas
+\photo{5}{9.21}{0}{6.79}{9}{6.80}{0}{0}{}
+\txt{.72}{.89}{7.9}{\key{Research question}}
+\txt{.70}{1.84}{8.1}{\sz{18}{21.2}\bfseries How well does YOLO26s\\detect potholes in Abancay\\when the training data\\come from different places?}
+\txt{.73}{5.73}{7.77}{\sz{11}{14}We tested four models on the same Abancay photos. Only two models saw local images during training.}
+\lbl{.73}{8.53}{\sz{7.3}{8}\color{Muted}Domain shifts [4]. Abancay photo.}
+\rightnum{8.61}{8.53}{\sz{7.4}{8}Motivation\hspace{.34cm}\bfseries 3/13}
+\done
+\end{frame}
+
+\section{Data and design}
+\begin{frame}[plain]
+\head{Three datasets show potholes at different scales}{Training examples from Baches-Carreteras [5], HRP4K [6] and our Abancay collection}
+\sub{We counted all available photos and annotations before removing duplicates.}
+\node[anchor=north west,inner sep=0] at (.73,2.33) {\includegraphics[width=14.54cm]{figures/datasets.pdf}};
+\txt{.78}{6.49}{4.65}{\bfseries 4,719 photos, 7,340 boxes\par\smallskip\normalfont\smallcopy Mixed sources}
+\txt{5.64}{6.49}{4.63}{\bfseries 4,086 photos, 4,748 boxes\par\smallskip\normalfont\smallcopy Vehicle camera in China}
+\txt{10.58}{6.49}{4.66}{\bfseries 176 photos, 339 boxes\par\smallskip\normalfont\smallcopy Photos taken on foot in Abancay}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{How much of each photo does a pothole occupy?}{All 12,427 annotations before deduplication. Box area as a share of photo area.}
+\sub{The median box in Abancay took up about 26 times as much of the photo as in HRP4K.}
+\panel{.75}{2.64}{Source}
+\panel{4.1}{2.64}{Box area on a logarithmic scale}
+\rightnum{12.55}{2.64}{\bfseries Median}
+\rightnum{15.28}{2.64}{\bfseries No potholes}
+\foreach \e/\lab in {-2/0.01,-1/0.1,0/1,1/10} {
+\pgfmathsetmacro{\xx}{4.47+1.82*(\e+2)}
+\draw[Grid] (\xx,3.07)--(\xx,6.22);
+\midlbl{\xx}{6.50}{\smallcopy\lab\%}}
+\foreach \n/\col/\yy/\lq/\med/\uq/\neg in {Baches-Carreteras/BC/3.55/1.408/6.644/23.451/22,HRP4K/HR/4.65/0.015/0.047/0.151/{1,389},Abancay/Local/5.75/0.415/1.204/3.739/0}{
+\lbl{.75}{\yy}{\bfseries\color{\col}\n}
+\draw[\col,line width=4pt] ({4.47+1.82*(2+log10(\lq))},\yy)--({4.47+1.82*(2+log10(\uq))},\yy);
+\filldraw[draw=white,fill=\col,line width=.9pt] ({4.47+1.82*(2+log10(\med))},\yy) circle[radius=3.9pt];
+\rightnum{12.55}{\yy}{\bfseries \med\%}
+\rightnum{15.28}{\yy}{\neg}}
+\txt{.75}{7.12}{14.4}{\color{Muted}\smallcopy Each line spans the middle 50\% of box areas. The dot marks the median.\\The last column counts photos without annotated potholes.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{Four training runs shared one test set}{Grouping related observations [7]. Counts follow duplicate removal.}
+\sub{We kept each of the 20 local photo sequences in a single split to reduce overlap between sets.}
+\txt{.73}{2.46}{8.34}{\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Model}&\textbf{Training photos}&\textbf{Validation}\\
+\midrule
+\textcolor{BC}{Baches-Carreteras}&3,269&720\\
+\textcolor{HR}{HRP4K}&2,286&900\\
+\textcolor{Local}{Abancay Local}&70&18\\
+\key{Combined}&\textbf{5,625}&\textbf{1,638}\\
+\bottomrule
+\end{tabular*}}
+\draw[Teal,line width=1.2pt] (9.31,4.04)--(9.98,4.04);
+\fill[Teal] (9.98,3.94)--(10.19,4.04)--(9.98,4.14)--cycle;
+\txt{10.58}{2.53}{4.66}{\bfseries Abancay test set\par\vspace{.28cm}\bigval{88 photos}\par\vspace{.18cm}
+10 sequences\\160 annotated instances}
+\txt{.75}{6.38}{14.45}{\key{Local annotations}\quad We reviewed and corrected the AI-assisted labels in Roboflow.\\[4pt]A pothole can appear in several photos. Each appearance counts as one instance.}
+\done
+\end{frame}
+
+\section{Training and evaluation}
+\begin{frame}[plain]
+\head{How we trained YOLO26s}{YOLO26 architecture and software [8]. Training settings adapted from Abbas et al. [9].}
+\sub{We fine-tuned the same COCO model in each run to detect a single class of object.}
+\foreach \xx/\name/\detail in {.75/Input/{640 by 640 pixels},4.60/Feature extraction/{C3k2, SPPF and C2PSA},8.75/Feature fusion/{Three scales},12.30/Output/{Boxes and scores}}{
+\txt{\xx}{2.60}{3.73}{\key{\name}\par\vspace{.14cm}\smallcopy\detail}}
+\foreach \xx in {3.32,7.78,11.14}{
+\draw[->,line width=.9pt,Muted] (\xx,2.83)--++(.61,0);}
+\txt{.75}{4.42}{6.65}{\bfseries Training schedule\par\medskip\normalfont
+We allowed 50 epochs and set early stopping to 15 epochs without improvement.\par\medskip
+All four runs reached epoch 50.}
+\txt{8.48}{4.42}{6.73}{\bfseries Model selection\par\medskip\normalfont
+We kept the weights with the highest validation mAP50--95 in each run.\par\medskip
+We turned off mosaic augmentation for the final ten epochs.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{When does a detection count as a match?}{Test photo 59, one combined prediction. Evaluation [8, 10].}
+\sub{We required 0.25 confidence and at least 0.50 intersection over union (IoU) for a match.}
+\photo{59}{.73}{2.44}{6.5}{3.67}{25.7}{.442}{.604}{\pred{gt59}\pred{mix59}}
+\lbl{.76}{6.49}{\smallcopy Yellow is the label. Cyan is the prediction.}
+\txt{.75}{6.96}{6.65}{\bfseries\color{Warm}IoU = 0.47. This box falls short.}
+\txt{7.60}{2.42}{7.72}{\sz{11}{13}$\displaystyle \mathrm{IoU}=\frac{\text{area of overlap}}{\text{area of union}}$\par\vspace{.39cm}
+\smallcopy TP counts matches, FP counts false alarms and FN counts missed instances.\par\vspace{.38cm}
+$\displaystyle P=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}\quad R=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}\quad F_1=\frac{2PR}{P+R}$\par\vspace{.36cm}
+Precision ($P$) measures how often predictions are correct. Recall ($R$) measures how many instances we find. F1 balances both.\par\medskip \textbf{mAP50--95} averages the area under the precision-recall curve over ten IoU thresholds.}
+\done
+\end{frame}
+
+\newsavebox{\losschart}\newsavebox{\exactchart}\newsavebox{\mapchart}\newsavebox{\prchart}
+\pgfplotsset{talk/.style={scale only axis,axis lines=left,axis line style={Muted!60},tick align=outside,tick style={Muted!45},tick label style={font=\sz{7}{8},text=Muted},label style={font=\sz{8}{9},text=Muted},grid style={Grid,thin},ymajorgrids=true,no marks,clip=true},
+BCline/.style={BC,line width=.9pt},HRline/.style={HR,dashed,line width=.95pt},Lline/.style={Local,densely dotted,line width=1.25pt},Mline/.style={Teal,line width=1.35pt}}
+\newcommand{\series}[3]{%
+\addplot[BCline] table[x=#1,y=#2]{figures/bc#3.dat};
+\addplot[HRline] table[x=#1,y=#2]{figures/hr#3.dat};
+\addplot[Lline] table[x=#1,y=#2]{figures/local#3.dat};
+\addplot[Mline] table[x=#1,y=#2]{figures/mix#3.dat};}
+\newcommand{\curve}[3]{\begin{tikzpicture}
+\begin{axis}[talk,width=4.01cm,height=2.96cm,xmin=1,xmax=50,xtick={1,10,20,30,40,50},xlabel=Epoch,ymin=0,ymax=#2,ytick={#3}]
+\series{epoch}{#1}{}
+\end{axis}\end{tikzpicture}}
+\newcommand{\legendrow}[1]{%
+\foreach \x/\co/\st/\nm in {.76/BC/solid/Baches-Carreteras,5.13/HR/dashed/HRP4K,8.1/Local/densely dotted/Abancay Local,12.15/Teal/solid/Combined}{
+\draw[\co,\st,line width=1.3pt] (\x,#1)--++(.59,0);
+\lbl{\x+.72}{#1}{\sz{8.7}{10}\nm}}}
+\sbox{\losschart}{\curve{loss}{20}{0,5,10,15,20}}
+\sbox{\exactchart}{\curve{exact}{100}{0,25,50,75,100}}
+\sbox{\mapchart}{\curve{map}{80}{0,20,40,60,80}}
+\sbox{\prchart}{\begin{tikzpicture}\begin{axis}[talk,width=7.97cm,height=4.58cm,xmin=0,xmax=100,ymin=0,ymax=100,xlabel={Recall (\%)},ylabel={Precision (\%)},xtick={0,20,40,60,80,100},ytick={0,20,40,60,80,100}]
+\series{recall}{precision}{-pr}
+\end{axis}\end{tikzpicture}}
+
+\begin{frame}[plain]
+\head{The local and combined runs peaked at epoch 48}{Each model used its own validation set over 50 epochs.}
+\legendrow{1.70}
+\panel{.76}{2.56}{Total validation loss}
+\panel{5.77}{2.56}{Error-free photos (\%)}
+\panel{10.78}{2.56}{Validation mAP50--95 (\%)}
+\node[anchor=north west,inner sep=0pt] at (.78,2.99) {\usebox{\losschart}};
+\node[anchor=north west,inner sep=0pt] at (5.72,2.99) {\usebox{\exactchart}};
+\node[anchor=north west,inner sep=0pt] at (10.80,2.99) {\usebox{\mapchart}};
+\txt{.76}{7.21}{14.50}{\smallcopy A photo counts as error-free only when the detector finds every reference and adds no extra boxes.\\The local validation set has just 18 photos, so one photo changes this rate by 5.56 percentage points.}
+\done
+\end{frame}
+
+\section{Results}
+\begin{frame}[plain]
+\head{The combined model scored highest on the test set}{Same 88 test photos for every model. F1 uses confidence 0.25 and IoU 0.50.}
+\sub{The local model trained on 70 photos and outperformed both external models on mAP50--95.}
+\panel{.74}{2.64}{Training data}
+\panel{4.23}{2.64}{mAP50--95}
+\rightnum{13.36}{2.64}{\textbf{mAP50}}
+\rightnum{15.18}{2.64}{\textbf{F1}}
+\foreach \nm/\col/\yy/\score/\ap/\fone in {Combined/Teal/3.47/30.59/58.89/59.46,Abancay Local/Local/4.48/28.38/53.79/48.46,Baches-Carreteras/BC/5.49/22.31/45.31/47.45,HRP4K/HR/6.50/4.79/11.36/17.39}{
+\lbl{.74}{\yy}{\smallcopy\bfseries \nm}
+\fill[\col] (4.23,\yy-.26) rectangle ({4.23+.189*\score},\yy+.26);
+\lbl{4.42+.189*\score}{\yy}{\bfseries\color{\col}\score\%}
+\rightnum{13.36}{\yy}{\ap\%}
+\rightnum{15.18}{\yy}{\fone\%}}
+\draw[Muted,thin] (4.23,3)--(4.23,6.99);
+\txt{.74}{7.37}{14.6}{The combined model led the local model by \key{2.21 percentage points} in mAP50--95.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{More detections came with more false alarms}{Test set of 160 annotated instances. Confidence threshold 0.25 and minimum IoU 0.50.}
+\sub{The combined model produced 173 predictions. The local model produced 100.}
+\panel{.74}{2.56}{Predictions on the same 88 photos}
+\foreach \name/\yy/\tp/\fp in {Local/3.5/63/37,Combined/4.75/99/74}{
+\lbl{.76}{\yy}{\bfseries\name}
+\fill[Teal] (3.1,\yy-.4) rectangle ({3.1+\tp*.067},\yy+.4);
+\fill[Warm] ({3.1+\tp*.067},\yy-.4) rectangle ({3.1+(\tp+\fp)*.067},\yy+.4);
+\midlbl{3.1+\tp*.0335}{\yy}{\bfseries\smallcopy\color{white}\tp\ correct}
+\midlbl{3.1+\tp*.067+\fp*.0335}{\yy}{\bfseries\smallcopy\color{white}\fp\ false}}
+\txt{.77}{5.88}{6.83}{\color{Teal}\bfseries\sz{15}{18}36 more correct detections\par\medskip\normalfont\sz{10}{12}\color{Ink}Missed instances fell from 97 to 61.\\Recall rose from 39.38\% to 61.88\%.}
+\txt{8.39}{5.88}{6.86}{\color{Warm}\bfseries\sz{15}{18}37 more false alarms\par\medskip\normalfont\sz{10}{12}\color{Ink}False alarms doubled.\\Precision fell from 63.00\% to 57.23\%.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{Each model missed a pothole the other found}{Test photos 11 and 24. Yellow marks references and cyan marks predictions.}
+\midlbl{3.05}{1.79}{\bfseries Reference}
+\midlbl{8.00}{1.79}{\bfseries\color{Local}Abancay Local}
+\midlbl{12.95}{1.79}{\bfseries\color{Teal}Combined}
+\foreach \xx/\m in {.73/gt,5.68/local,10.63/mix}{
+\photo{11}{\xx}{2.13}{4.64}{2.06}{10.2}{.374}{.487}{\pred{\m11}}
+\photo{24}{\xx}{5.01}{4.64}{2.06}{4.64}{0}{.322}{\pred{\m24}}}
+\midlbl{3.05}{4.52}{\smallcopy Scene A, two potholes}
+\midlbl{8}{4.52}{\smallcopy One match, one miss}
+\midlbl{12.95}{4.52}{\smallcopy Two matches}
+\midlbl{3.05}{7.42}{\smallcopy Scene B, two potholes}
+\midlbl{8}{7.42}{\smallcopy Two matches}
+\midlbl{12.95}{7.42}{\smallcopy Two predictions, neither matches}
+\done
+\end{frame}
+
+\section{Conclusions}
+\begin{frame}[plain]
+\canvas
+\fill[Ink] (0,0) rectangle (16,9);
+\photo{85}{10.04}{0}{5.96}{9}{12.05}{.29}{0}{}
+\txt{.72}{.71}{9.08}{\color{white}\bfseries\sz{17}{19}What we learned in Abancay}
+\txt{.74}{2.06}{8.54}{\sz{11.5}{14.5}\color{white}The local model gave the highest precision at our threshold. The combined model detected more potholes and had the best F1 score.}
+\txt{.74}{4.09}{8.5}{\color{Soft}\bfseries\sz{12}{14}What remains uncertain}
+\txt{.74}{4.83}{8.63}{\sz{10.6}{13.5}\color{white}Every local photo contained a pothole. We still need to measure false alarms on intact roads, across new streets and on different days.}
+\txt{.74}{6.80}{8.45}{\color{Soft}\sz{17}{19}\bfseries Questions?}
+\lbl{.74}{8.45}{\color{white}\sz{8}{9}\href{mailto:231155@unamba.edu.pe}{231155@unamba.edu.pe}}
+\rightnum{9.42}{8.45}{\color{white}\sz{7.4}{8}Conclusions\hspace{.34cm}\bfseries 13/13}
+\done
+\end{frame}
+
+% Additional frames are for questions only.
+\section{Supplement}
+\begin{frame}[plain]
+\head{Detailed experimental results}{Accuracy is the share of photos without any FP or FN. Times include the per-epoch monitoring callback.}
+\sub{Percentages on the local test set. The last four columns use confidence 0.25 and IoU 0.50.}
+\txt{.74}{2.24}{14.48}{\smallcopy\renewcommand{\arraystretch}{1.63}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{Training data}&\textbf{mAP50--95}&\textbf{mAP50}&\textbf{Precision}&\textbf{Recall}&\textbf{F1}&\textbf{Accuracy}\\
+\midrule
+Baches-Carreteras &22.31&45.31&57.02&40.63&47.45&26.14\\
+HRP4K&4.79&11.36&15.38&20.00&17.39&10.23\\
+Abancay Local&28.38&53.79&\key{63.00}&39.38&48.46&20.45\\
+Combined&\key{30.59}&\key{58.89}&57.23&\key{61.88}&\key{59.46}&\key{36.36}\\
+\bottomrule
+\end{tabular*}}
+\txt{.75}{6.40}{14.5}{\textbf{Training time and best epoch}\par\smallskip
+\smallcopy Baches-Carreteras took 2 h 57 min (epoch 39) and HRP4K took 4 h 15 min (epoch 38).\\The local run took 17 min and the combined run took 6 h 43 min. Both peaked at epoch 48.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{Precision and recall at different confidence thresholds}{Test predictions with IoU of at least 0.50. We retained confidence scores from 0.001 to build the curves.}
+\legendrow{1.68}
+\node[anchor=north west,inner sep=0] at (.81,2.31) {\usebox{\prchart}};
+\txt{10.41}{2.62}{4.84}{\key{Reading the curves}\par\medskip
+Moving right means finding a larger share of the annotated potholes.\par\vspace{.57cm}
+At about 50\% recall, the combined model had higher precision than the other models.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{Detection confusion matrices}{Counts at confidence 0.25 and IoU 0.50. Each model has 160 ground-truth instances.}
+\sub{Rows show the prediction. Columns show the reference.}
+\foreach \xx/\yy/\nm/\tp/\fp/\fn in {.78/2.47/Baches-Carreteras/65/49/95,8.33/2.47/HRP4K/32/176/128,.78/5.28/Abancay Local/63/37/97,8.33/5.28/Combined/99/74/61}{
+\begin{scope}[shift={(\xx,\yy)}]
+\panel{0}{0}{\nm}
+\midlbl{3.36}{.54}{\smallcopy Pothole}\midlbl{5.46}{.54}{\smallcopy Background}
+\rightnum{2.10}{1.14}{\smallcopy Pothole}\rightnum{2.10}{1.87}{\smallcopy Background}
+\fill[Teal!14] (2.32,.81) rectangle (4.39,1.48);
+\fill[Warm!12] (4.44,.81) rectangle (6.51,1.48);
+\fill[Warm!12] (2.32,1.54) rectangle (4.39,2.20);
+\fill[Grid!55] (4.44,1.54) rectangle (6.51,2.20);
+\midlbl{3.36}{1.14}{\key{\tp\ TP}}\midlbl{5.46}{1.14}{\bfseries\color{Warm}\fp\ FP}
+\midlbl{3.36}{1.87}{\bfseries\color{Warm}\fn\ FN}\midlbl{5.46}{1.87}{--}
+\end{scope}}
+\txt{.77}{7.80}{14.55}{\smallcopy The dash means we do not count true negatives for unmarked background regions.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{The combined model led after every exclusion}{Ten paired comparisons without retraining. The range describes sensitivity to the test sample.}
+\sub{We removed one sequence at a time and recalculated F1 on the other nine.}
+\panel{.78}{2.51}{F1 advantage over Abancay Local in percentage points}
+\foreach \x in {0,5,10,15}{
+\draw[Grid] (1.45,{7.02-.221*\x})--(10.04,{7.02-.221*\x});
+\rightnum{1.31}{7.02-.221*\x}{\sz{8}{9}\x}}
+\foreach \id/\v [count=\i from 0] in {1/10.74,2/11.62,3/11.72,8/10.96,11/9.08,13/11.07,15/10.30,16/7.66,18/11.28,20/16.14}{
+\pgfmathsetmacro{\x}{1.91+.844*\i}
+\fill[Teal] (\x-.24,7.02) rectangle (\x+.24,{7.02-.221*\v});
+\midlbl{\x}{6.79-.221*\v}{\sz{7.1}{8}\v}
+\midlbl{\x}{7.33}{\smallcopy\id}}
+\midlbl{5.75}{7.83}{\smallcopy Sequence removed}
+\txt{10.67}{3.38}{4.6}{\key{Smallest gap}\par\smallskip 7.66 points without sequence~16.\par\vspace{.53cm}\key{Largest gap}\par\smallskip 16.14 points without sequence~20.\par\vspace{.51cm}\smallcopy This range is descriptive.}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{How we calculated the metrics}{COCO overlap thresholds [10] and Ultralytics 8.4.208 interpolation [8]. One object class.}
+\txt{.74}{1.69}{6.88}{\textbf{Matching and F1}\par\vspace{.25cm}
+$\displaystyle \operatorname{IoU}(B,G)=\frac{|B\cap G|}{|B\cup G|}$\par\vspace{.34cm}
+$\displaystyle F_1=\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}$\par\vspace{.43cm}
+\smallcopy We process boxes $B$ in order of decreasing confidence. Each box can match one unused reference $G$.\par\vspace{.49cm}
+\textbf{Image accuracy}\par\medskip
+$\displaystyle A=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\{\mathrm{FP}_i=\mathrm{FN}_i=0\}$}
+\txt{7.88}{1.69}{7.53}{\textbf{Average precision}\par\vspace{.25cm}
+\smallcopy Let $p_t(r)$ be interpolated precision at recall $r$ and IoU threshold $t$. We integrate the curve using 101 recall values.\par\vspace{.38cm}
+$\displaystyle\mathrm{AP}_{t}=\frac{1}{200}\sum_{j=0}^{99}\left[p_t\!\left(\frac{j}{100}\right)+p_t\!\left(\frac{j+1}{100}\right)\right]$\par\vspace{.58cm}
+$\displaystyle \mathrm{mAP}_{50}=\mathrm{AP}_{0.50}$\par\vspace{.47cm}
+$\displaystyle \mathrm{mAP}_{50\text{--}95}=\frac{1}{10}\sum_{k=0}^{9}\mathrm{AP}_{0.50+0.05k}$}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\head{What limits the conclusions?}{Study design and data audit. The full HRP4K collection contains 6,003 photos [6].}
+\sub{These results describe the four runs on the Abancay test set.}
+\txt{.75}{2.53}{14.47}{\renewcommand{\arraystretch}{1.3}\smallcopy
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{6.45cm}>{\raggedright\arraybackslash}p{7.26cm}@{}}
+\toprule
+\textbf{What we observed}&\textbf{What we still need to test}\\
+\midrule
+All 176 local photos contain potholes.&Measure false alarms on complete routes, including intact pavement.\\[5pt]
+We collected photos on two days. A pothole can appear in several views.&Reserve whole streets and dates, then track individual potholes across photos.\\[5pt]
+Our HRP4K copy lacked 1,917 images.&Repeat the comparison with the full archive.\\[5pt]
+We ran each configuration once. Training settings and validation sets varied.&Repeat runs with several seeds and a common validation set. Compare the external data together with and without local photos.\\
+\bottomrule
+\end{tabular*}}
+\done
+\end{frame}
+
+\begin{frame}[plain]
+\nocite{rdd,lima,mpa,hou,bc,hr,group,yolo,abbas,coco}
+\head{References}{Select a title to open the source. Photos from Abancay and experimental results by the authors.}
+\txt{.74}{1.49}{14.50}{\sz{7.15}{8.15}\setbeamertemplate{bibliography entry title}{}\setbeamertemplate{bibliography entry location}{}\setbeamertemplate{bibliography entry note}{}
+\setbeamerfont{bibliography entry author}{size*={7.15}{8.15}}
+\setbeamerfont{bibliography entry title}{size*={7.15}{8.15}}
+\setbeamerfont{bibliography entry location}{size*={7.15}{8.15}}
+\setbeamerfont{bibliography entry note}{size*={7.15}{8.15}}
+\bibliographystyle{unsrt}
+\bibliography{references}}
+\done
+\end{frame}
+\end{document}

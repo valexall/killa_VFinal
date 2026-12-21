@@ -1,0 +1,231 @@
+% Compile this file independently with pdfLaTeX. One rehearsal page per slide.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=21mm,top=18mm,bottom=17mm]{geometry}
+\usepackage{xcolor,hyperref}
+\hypersetup{hidelinks,pdftitle={YOLO26s in Abancay | Bilingual speaker notes},pdfauthor={Richard Valentin Arenaza Ccaccya and Yerymay Rayme Pimentel}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{102D46}
+\definecolor{green}{HTML}{006E66}
+\definecolor{muted}{HTML}{425D70}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\type}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\heading}[1]{\par\vspace{3mm}{\bfseries\color{green}\type{10.5}{13}#1\par}\nobreak}
+\newcommand{\topline}[2]{{\color{green}\type{10.5}{13}\bfseries #1\hfill #2\par}\vspace{1.5mm}\hrule height .5pt\vspace{4mm}}
+\newcommand{\mainname}[1]{{\type{21}{24}\bfseries #1\par}\vspace{2mm}}
+\newcommand{\source}[1]{\vfill{\color{muted}\type{9}{11.3}#1\par}\vspace{2mm}\hrule\vspace{2mm}{\type{9.3}{11}\color{muted}YOLO26s in Abancay\hfill UNAMBA\hfill Guion de exposición\hspace{5mm}\thepage\par}}
+\newcommand{\talk}[1]{\heading{English script}\begingroup\type{13}{17}\setlength{\parskip}{6pt}#1\par\endgroup}
+\newcommand{\prompt}[2]{\heading{#1}{\type{11.2}{14.2}#2\par}}
+\newcommand{\cue}[1]{{\type{12.6}{15.5}\bfseries #1\par}}
+\newcommand{\pron}[3]{\textbf{#1}\enspace #2\quad{\color{muted}#3}\par}
+\newcommand{\qa}[4]{\vspace{3mm}{\color{green}\bfseries\type{13.3}{16}#1\par}
+{\type{11.8}{15}#2\par}{\color{muted}\type{10.7}{13.5}\textbf{Apoyo en español.} #3\par}
+{\type{9.4}{11}\color{green}#4\par}\vspace{2mm}}
+\begin{document}
+\color{ink}\raggedright
+\topline{Slide 1 of 13\quad Yerymay Rayme Pimentel}{0:00--0:40\qquad 40 s}
+\mainname{Generalization of YOLO26s in Abancay}
+{\color{muted}Ensayo de 13 minutos. Yerymay presenta las láminas 1 a 6 y Richard, las láminas 7 a 13. Lee en voz alta el guion y la transición. Las notas en español son para ensayar.\par}
+\talk{Good morning. I'm Yerymay Rayme Pimentel, and this is my teammate, Richard Valentin Arenaza Ccaccya. Look at the pothole in the foreground. A person can see it quite easily. But how well would an AI model recognize it if most of its training photos came from somewhere else? We studied that question here in Abancay.}
+\heading{Transition}
+\cue{Let's start with what a road inspector needs to see.}
+\prompt{Apoyo en español}{Saluda y presenta a Richard. Usa el bache del primer plano como punto de partida. Explica que entrenar con fotos de otros lugares plantea una duda sobre el desempeño en Abancay.}
+\prompt{Indicación para exponer}{Señala el bache grande. Deja una pausa breve después de la pregunta. Las mayúsculas en la guía marcan el acento aproximado.}
+\heading{Pronunciación aproximada}
+\pron{pothole}{PÓUT-joul}{bache}
+\pron{YOLO26s}{YÓU-lou tuén-ti siks es}{modelo}
+\pron{foreground}{FÓR-graund}{primer plano}
+\source{Fotografía 72 del conjunto de prueba de Abancay.}
+
+\newpage
+\topline{Slide 2 of 13\quad Yerymay Rayme Pimentel}{0:40--1:35\qquad 55 s}
+\mainname{Why pothole detection matters}
+\talk{Imagine you are checking this street. You can see several damaged areas. The yellow boxes show the four potholes we marked. If a detector finds only one, the inspector still has work to do.\par Researchers have studied road damage in many countries. For example, the RDD2022 dataset includes photos from six countries. In Peru, a team in Lima tested three models on local roads. Here in Abancay, the city reported repairs on Las Malvinas Avenue in July 2025.}
+\heading{Transition}
+\cue{Would a detector trained elsewhere work on roads like this one?}
+\prompt{Apoyo en español}{Conecta el problema práctico con los estudios internacionales, el antecedente de Lima y la intervención municipal. El informe sobre Las Malvinas documenta una reparación puntual. La fotografía es un ejemplo de Abancay y no identifica esa avenida.}
+\prompt{Indicación para exponer}{Recorre las cuatro cajas amarillas, incluida la de la esquina inferior derecha. Luego señala el contexto de Abancay.}
+\heading{Pronunciación aproximada}
+\pron{road damage}{róud DÁ-mich}{daño vial}
+\pron{research}{ri-SÉRCH}{investigación}
+\pron{repairs}{ri-PÉRS}{reparaciones}
+\source{Foto 53. Fuentes [1] a [3] de la presentación.}
+
+\newpage
+\topline{Slide 3 of 13\quad Yerymay Rayme Pimentel}{1:35--2:25\qquad 50 s}
+\mainname{Research question}
+\talk{The word generalization means that a model can use what it learned on images it has never seen. For our study, there are two different challenges.\par A model trained only on external photos has to work in a new city. A model trained with local photos has already seen parts of Abancay. It still needs to find potholes in new scenes. To compare the four models, we gave them exactly the same test photos.}
+\heading{Transition}
+\cue{Here are the three sources of our training images.}
+\prompt{Apoyo en español}{Distingue la transferencia de un conjunto externo a otra ciudad de la evaluación en nuevas secuencias de una misma colección. Los cuatro modelos comparten la prueba, pero solo dos se entrenaron con datos locales.}
+\prompt{Indicación para exponer}{Mira al público al definir generalización. Señala el bache pequeño junto a la tapa de la calzada y comenta que la perspectiva cambia.}
+\heading{Pronunciación aproximada}
+\pron{generalization}{ye-ne-ra-li-ZÉI-shon}{generalización}
+\pron{trained}{tréind}{entrenado}
+\pron{unseen}{an-SÍIN}{nunca visto}
+\source{Foto 5 de la prueba. Sección 2.1 del artículo y referencia [4].}
+
+\newpage
+\topline{Slide 4 of 13\quad Yerymay Rayme Pimentel}{2:25--3:30\qquad 65 s}
+\mainname{Three datasets show potholes at different scales}
+\talk{On the left, the pothole fills a large part of a close-up photo from Baches-Carreteras. This collection has more than four thousand seven hundred images. In the middle, a camera on a vehicle gives us a wider view of a road in China. Look at the small box in the lower right corner.\par We had access to just over four thousand HRP4K images. Our copy was incomplete. On the right, you can see an example from our collection. We took 176 photos on foot in Abancay and marked 339 pothole instances.}
+\heading{Transition}
+\cue{We measured this difference in scale across all three collections.}
+\prompt{Apoyo en español}{Presenta primero las imágenes y luego las cifras. El inventario disponible precede a la depuración. La copia de HRP4K tenía 4 086 fotos de las 6 003 del archivo completo. Las 176 fotos de Abancay incluyen entrenamiento, validación y prueba.}
+\prompt{Indicación para exponer}{Compara la primera foto con la esquina inferior derecha de la segunda. Lee HRP4K letra por letra. No hace falta recitar toda la tabla.}
+\heading{Pronunciación aproximada}
+\pron{dataset}{DÉI-ta-set}{conjunto de datos}
+\pron{vehicle}{VÍ-i-kol}{vehículo}
+\pron{HRP4K}{éich ar pí fór kéi}{colección externa}
+\source{Figura 1 y tabla 2 del artículo. Fuentes [5] y [6].}
+
+\newpage
+\topline{Slide 5 of 13\quad Yerymay Rayme Pimentel}{3:30--4:30\qquad 60 s}
+\mainname{How much of each photo does a pothole occupy?}
+\talk{We divided the area of each box by the area of its photo. A larger percentage means that the pothole takes up more space in the picture. The dot marks the median. Each step along this axis represents a tenfold increase.\par Look at the purple dot for Abancay. Its value is about one point two percent. That is roughly twenty-six times the value for HRP4K. The camera angle and distance may help explain this difference. The boxes alone cannot tell us the real size of the damage.}
+\heading{Transition}
+\cue{Next, let's see how we kept the test photos separate.}
+\prompt{Apoyo en español}{El área relativa permite comparar imágenes de distintas resoluciones. La mediana local es 1,204 \% y la de HRP4K es 0,047 \%. La línea cubre del primer al tercer cuartil. No conviertas esas proporciones en medidas físicas.}
+\prompt{Indicación para exponer}{Señala primero los puntos morado y naranja. Menciona la escala logarítmica antes de comparar distancias. En la última columna, el cero local significa que todas las fotos tienen baches.}
+\heading{Pronunciación aproximada}
+\pron{bounding box}{BÁUN-ding boks}{caja}
+\pron{median}{MÍ-di-an}{mediana}
+\pron{roughly}{RÁF-li}{aproximadamente}
+\source{Artículo, ecuación 1 y tabla 2. El cociente entre medianas se aproxima a 26.}
+
+\newpage
+\topline{Slide 6 of 13\quad Yerymay Rayme Pimentel}{4:30--5:45\qquad 75 s}
+\mainname{Four training runs shared one test set}
+\talk{We trained one model on each dataset and one on all three together. The combined training set contained 5,625 photos, including the same 70 local training photos. We kept all available training examples after removing exact duplicates.\par We also reviewed the AI-assisted labels and corrected them in Roboflow. Nearby photos can show the same pothole, so we grouped them into twenty sequences. We used seven for training, three for validation and ten for testing. Each sequence stayed in one group.\par The test set contained 88 photos with 160 annotated instances. One physical pothole can appear more than once. This matters when we interpret the results.}
+\heading{Handoff to Richard}
+\cue{Richard ran all four experiments. He'll explain how he trained and tested the models.}
+\prompt{Apoyo en español}{Explica que la IA propuso las etiquetas y que ustedes las corrigieron. Reservaron secuencias completas para reducir coincidencias entre particiones. No se contaron 160 daños físicos únicos. Distingue validación para seleccionar pesos y prueba para evaluar el modelo final.}
+\prompt{Indicación para exponer}{Recorre las cuatro filas y termina en las 88 fotos de prueba. Para 5 625, di \guillemotleft{}five thousand six hundred and twenty-five\guillemotright{}. Mira a Richard al darle la palabra.}
+\heading{Pronunciación aproximada}
+\pron{sequence}{SÍ-kuens}{secuencia}
+\pron{validation}{va-li-DÉI-shon}{validación}
+\pron{held out}{jeld áut}{reservado}
+\source{Artículo, sección 2.3 y tabla 1. El principio de mantener grupos relacionados juntos procede de [7].}
+
+\newpage
+\topline{Slide 7 of 13\quad Richard Valentin Arenaza Ccaccya}{5:45--6:45\qquad 60 s}
+\mainname{How we trained YOLO26s}
+\talk{Thank you, Yerymay. I ran all four experiments. I started with YOLO26s, a model that had already learned to detect objects from a large dataset called COCO. I then trained it to detect potholes. This is called transfer learning.\par The model looks for patterns at different scales. It returns a box and a confidence score for each prediction. I set a limit of fifty epochs because of the available computing time. Training could stop after fifteen epochs without improvement. All four runs reached fifty epochs.}
+\heading{Transition}
+\cue{How did we decide whether a predicted box was correct?}
+\prompt{Apoyo en español}{Explica que cada época recorre el conjunto de entrenamiento. El modelo se ajustó a una sola clase. Los cuatro entrenamientos partieron de los mismos pesos y tenían el mismo límite de épocas. Algunos parámetros y el tamaño de los conjuntos variaron.}
+\prompt{Indicación para exponer}{Recorre el diagrama de izquierda a derecha. No es necesario leer las siglas de cada bloque. Explica que los pesos elegidos dependen de la validación.}
+\heading{Pronunciación aproximada}
+\pron{transfer learning}{TRÁNS-fer LÉR-ning}{aprendizaje por transferencia}
+\pron{epoch}{É-pok}{época}
+\pron{weights}{uéits}{pesos}
+\source{Artículo, sección 2.4. Fuentes [8] y [9]. El límite de 50 épocas fue una decisión de cómputo.}
+
+\newpage
+\topline{Slide 8 of 13\quad Richard Valentin Arenaza Ccaccya}{6:45--8:10\qquad 85 s}
+\mainname{When does a detection count as a match?}
+\talk{Look at the two boxes around this pothole. The yellow box is our label. The blue one is a prediction. They look close, but the prediction covers only part of the labeled area. We measure this overlap with intersection over union, or I O U. Here it is zero point four seven. We required at least zero point five, so this prediction fails.\par Precision answers one question. How many of our predictions are correct? Recall answers another. How many of the actual potholes did we find? F one balances these two measures.\par For these counts, we used a confidence threshold of zero point two five. For mean average precision, we varied the confidence threshold. Our main score also uses ten different overlap thresholds.}
+\heading{Transition}
+\cue{With those definitions in mind, let's look at the training curves.}
+\prompt{Apoyo en español}{La confianza mide la puntuación del detector. La IoU compara la ubicación de una caja con su referencia. Para los conteos se fijaron confianza e IoU. Para mAP se recorrió la curva completa y se promediaron diez umbrales de IoU de 0,50 a 0,95.}
+\prompt{Indicación para exponer}{Enseña la parte de la caja amarilla que queda fuera de la celeste. La lámina aísla una predicción de esa foto. Evita inferir de este recorte que el modelo omitió el bache en toda la imagen.}
+\heading{Pronunciación aproximada}
+\pron{threshold}{THRÉSH-jould}{umbral}
+\pron{precision}{pri-SÍ-zhon}{precisión}
+\pron{recall}{RÍ-kol}{sensibilidad}
+\pron{IoU}{ái ou iú}{}
+\source{Foto 59, primera predicción del modelo combinado. IoU calculada de 0,4726. Ver A5 para las fórmulas.}
+
+\newpage
+\topline{Slide 9 of 13\quad Richard Valentin Arenaza Ccaccya}{8:10--9:10\qquad 60 s}
+\mainname{The local and combined runs peaked at epoch 48}
+\talk{The chart on the left shows validation loss. The purple line drops quickly during the first few epochs. The middle chart shows the share of photos where the model found every pothole without adding a false alarm. Our local validation set has only eighteen photos. A single photo makes a visible difference.\par On the right, we used the highest validation score to select the weights for each model. The local and combined runs both peaked at epoch forty-eight. Each model had its own validation data, so we need the shared test set to compare them.}
+\heading{Transition}
+\cue{Here is what happened on the same eighty-eight photos.}
+\prompt{Apoyo en español}{Las curvas son de validación. La pérdida suma los términos de localización, clasificación y error L1. La exactitud por foto es estricta. El máximo del modelo local y el combinado corresponde a la mAP de validación, sin afirmar que 48 sea una época óptima universal.}
+\prompt{Indicación para exponer}{Señala el descenso morado de la izquierda y luego la zona final de la derecha. No uses la curva azul más alta para afirmar que ese modelo ganó la prueba local.}
+\heading{Pronunciación aproximada}
+\pron{loss}{los}{pérdida}
+\pron{accuracy}{Á-kiu-ra-si}{exactitud}
+\pron{peaked}{píikt}{alcanzó su máximo}
+\source{Historial de 50 épocas y tabla 3 del artículo. A1 resume tiempos y mejores épocas.}
+
+\newpage
+\topline{Slide 10 of 13\quad Richard Valentin Arenaza Ccaccya}{9:10--10:10\qquad 60 s}
+\mainname{The combined model scored highest on the test set}
+\talk{Let's focus on the colored bars. The combined model had the highest mean average precision, at thirty point five nine percent. The local model came second at twenty-eight point three eight percent. The difference was two point two one percentage points.\par What surprised us was the local result. With only seventy training photos, the local model did better on this measure than either model trained only on external data. The similar camera angles may have helped. We would need more experiments to separate that effect from the other differences.}
+\heading{Transition}
+\cue{What would this difference mean for someone reviewing the predictions?}
+\prompt{Apoyo en español}{Las barras representan mAP50--95. La diferencia es de 2,21 puntos porcentuales. Las columnas de la derecha muestran mAP50 y F1. El resultado local es compatible con una mayor similitud visual entre entrenamiento y prueba, pero no demuestra causalidad.}
+\prompt{Indicación para exponer}{Señala las dos primeras barras. Pronuncia los decimales dígito por dígito. Puedes leer mAP50--95 como \guillemotleft{}em ei pí, fifty to ninety-five\guillemotright{}.}
+\heading{Pronunciación aproximada}
+\pron{combined}{kam-BÁIND}{combinado}
+\pron{average}{Á-ve-rich}{promedio}
+\pron{percentage points}{per-SÉN-tich póints}{puntos porcentuales}
+\source{Tabla 4. Las diferencias se calculan antes de redondear. Los porcentajes de mAP no indican el porcentaje de fotos correctas.}
+
+\newpage
+\topline{Slide 11 of 13\quad Richard Valentin Arenaza Ccaccya}{10:10--11:10\qquad 60 s}
+\mainname{More detections came with more false alarms}
+\talk{Imagine you have to check every prediction by hand. The local model gives you one hundred boxes. Sixty-three are correct, and thirty-seven are false alarms. The combined model gives you one hundred and seventy-three boxes. Ninety-nine are correct.\par The green part of the bar grows by thirty-six correct detections. The orange part grows by thirty-seven false alarms. So the combined model misses fewer potholes, but it also gives you more work. Which model you prefer depends on the cost of missing a pothole and the time needed to check an alert.}
+\heading{Transition}
+\cue{Two examples show why these totals can hide important differences.}
+\prompt{Apoyo en español}{Explica la compensación entre detectar más y revisar más. El modelo combinado consiguió 36 aciertos netos adicionales y 37 falsas detecciones adicionales. En total habría que revisar 73 cajas más. El trabajo no midió el tiempo real de revisión de un inspector.}
+\prompt{Indicación para exponer}{Compara primero los segmentos verdes, luego los naranjas. Señala la caída de precisión al mismo umbral. Si piden conteos completos, abre A3.}
+\heading{Pronunciación aproximada}
+\pron{false alarm}{fols a-LÁRM}{falsa alarma}
+\pron{missed}{mist}{omitido}
+\pron{fewer}{FIÚ-er}{menos}
+\source{Figura 6 y tabla 4. Ambos modelos se evaluaron sobre las mismas 160 instancias.}
+
+\newpage
+\topline{Slide 12 of 13\quad Richard Valentin Arenaza Ccaccya}{11:10--12:10\qquad 60 s}
+\mainname{Each model missed a pothole the other found}
+\talk{Look at scene A in the top row. The two yellow boxes on the left mark the potholes. The local model finds only one. The combined model matches both.\par Now look at scene B. Here the local model gets both boxes right. The combined model also gives us two boxes, but the large one covers parts of both potholes. The smaller one is too far to the right. Neither box meets the overlap rule.\par We chose these scenes to show two different errors. They cannot tell us how often each error occurs.}
+\heading{Transition}
+\cue{So, what can we conclude from the full test set?}
+\prompt{Apoyo en español}{En la escena A gana el combinado y en la B gana el local. Dos predicciones frente a dos anotaciones no bastan para tener dos aciertos. Las cajas deben alcanzar el solapamiento exigido, con una sola asignación por referencia.}
+\prompt{Indicación para exponer}{Sigue cada fila de izquierda a derecha. En la segunda señala cómo la caja ancha atraviesa las dos referencias. Haz una pausa antes de pasar al cierre.}
+\heading{Pronunciación aproximada}
+\pron{scene}{síin}{escena}
+\pron{overlap}{ÓU-ver-lap}{solapamiento}
+\pron{neither}{NÍI-der}{ninguna de las dos}
+\source{Prueba, fotos 11 y 24 de las secuencias 11 y 13. Figura 8 del artículo.}
+
+\newpage
+\topline{Slide 13 of 13\quad Richard Valentin Arenaza Ccaccya}{12:10--13:00\qquad 50 s}
+\mainname{What we learned in Abancay}
+\talk{On these streets, the combined model found more potholes and achieved the highest F one score. The local model gave us the best precision at the threshold we chose.\par One important question remains. Every local photo in our study contains a pothole. How often would the detector raise a false alarm on a road in good condition? To answer that, we need to test complete routes, including undamaged roads, on different days.}
+\heading{Closing}
+\cue{Thank you for your attention. We're happy to answer your questions.}
+\prompt{Apoyo en español}{Responde la pregunta central y deja claro el alcance. Hay evidencia sobre estas secuencias de Abancay. Falta comprobar el comportamiento en calles sin daños y en otras fechas antes de recomendar el uso rutinario.}
+\prompt{Indicación para exponer}{Dirige el cierre al público. Deja la diapositiva 13 proyectada durante las preguntas. Las láminas A1 a A7 son de consulta y se encuentran en las páginas 14 a 20.}
+\heading{Pronunciación aproximada}
+\pron{achieved}{a-CHÍIVD}{alcanzó}
+\pron{undamaged}{an-DÁ-michd}{sin daños}
+\pron{routes}{rúuts}{recorridos}
+\source{Foto 85. Discusión y conclusiones del artículo. A6 resume las limitaciones.}
+\newpage
+\topline{Questions and answers}{1 of 2}
+\mainname{Data and training}
+\qa{Why did you choose YOLO26s?}{We wanted one detector for all four runs. YOLO26s has pretrained weights and can predict boxes in one pass. This made it a practical choice for our laptop. We did not compare architectures or measure real-time performance.}{Usamos una misma arquitectura para estudiar variantes de entrenamiento. La prueba no establece que YOLO26s sea superior a otros detectores.}{Slide 7. References [8] and [9].}
+\qa{Why did you use only 70 local photos for training?}{We had 176 photos. We reserved 88 for testing and 18 for validation. The other 70 came from seven complete sequences. We used all 70 for training.}{El reparto por secuencias fijó esas cantidades. Las 100 fotos de seguimiento en los conjuntos grandes sirvieron solo para medir exactitud por época.}{Slide 6. Article, Table 1.}
+\qa{How did you prevent data leakage?}{We removed exact duplicates and kept each sequence in a single split. This reduces the chance of testing on very similar views. We cannot rule out seeing the same physical pothole in different sequences.}{Las huellas digitales detectaron archivos idénticos. Agrupamos por intervalos de 60 segundos y dos cortes visuales adicionales. Falta una separación geográfica por calles.}{Slides 6 and A6. Reference [7].}
+\qa{How did you check for overfitting?}{We followed training and validation loss and selected the best validation score. The local and combined models peaked at epoch 48. Our local validation sample was small, so the curves alone cannot rule out overfitting.}{Se programó una paciencia de 15 épocas. Todas las ejecuciones llegaron a la época 50. No se puede asegurar que entrenar más hubiese mejorado la prueba.}{Slides 7, 9 and A1.}
+\qa{Why did HRP4K score so low?}{The camera view and the size of the boxes differ from our local images. We also lacked 1,917 photos. Those factors may matter, but we cannot tell which one explains the result.}{La diferencia de escala es una hipótesis. El resultado corresponde a la copia disponible y no a la versión completa.}{Slides 4, 5 and A6. Reference [6].}
+\source{Las diapositivas A1 a A7 están en las páginas 14 a 20. Para volver al cierre, abre la página 13.}
+\newpage
+\topline{Questions and answers}{2 of 2}
+\mainname{Results and limitations}
+\qa{Is 30.59 percent the percentage of potholes detected?}{No. That value is mean average precision over ten overlap thresholds. At our fixed thresholds, the combined model matched 99 of 160 annotations. Its recall was 61.88 percent.}{Distingue mAP del porcentaje de referencias encontradas. La exactitud por imagen del combinado fue 32 de 88, o 36,36 \%.}{Slides A1, A3 and A5.}
+\qa{Why use a confidence threshold of 0.25?}{It gave us a common point for counting errors. It may not be the best choice for an inspector. We would choose a threshold on separate validation routes, taking the cost of missed potholes and false alarms into account.}{La confianza mínima para las curvas fue 0,001. Para VP, FP y FN se usó confianza 0,25 e IoU 0,50. Son evaluaciones distintas.}{Slides 8 and A2.}
+\qa{Did one sequence determine the result?}{We removed each of the ten test sequences in turn. The combined model still had the highest F1 every time. Its lead over the local model ranged from 7.66 to 16.14 percentage points.}{No reentrenamos. En cada exclusión sumamos VP, FP y FN de las otras nueve secuencias. El rango describe sensibilidad y no es un intervalo de confianza.}{Slide A4. Article, Table 5.}
+\qa{Did adding local photos cause the improvement?}{We cannot tell. The runs differed in training size, validation data and some training settings. We would need to compare both external datasets together, with and without local photos, using the same validation set and several seeds.}{Falta el control de las dos fuentes externas juntas. Estas pruebas no aíslan el efecto causal de las 70 fotografías locales.}{Slides 6 and A6.}
+\qa{Would you recommend this system for the city?}{We would first test it on entire routes. We need photos without potholes, new streets and repeated visits. We also need to count each physical pothole once and measure how many alerts an inspector must review.}{Antes de recomendarlo, midan falsas alarmas en tramos intactos. Las instancias anotadas por foto no equivalen a un inventario de daños físicos únicos.}{Slides 11, 13 and A6.}
+\source{Las diapositivas A1 a A7 están en las páginas 14 a 20. Para volver al cierre, abre la página 13.}
+\end{document}
