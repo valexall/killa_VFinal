@@ -1,6 +1,71 @@
-This is BibTeX, Version 0.99d
-Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: sn-article.aux
+Reallocating 'name_of_file' (item size: 1) to 16 items.
 The style file: sn-mathphys-num.bst
+Reallocating 'name_of_file' (item size: 1) to 16 items.
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
 Database file #1: sn-bibliography.bib
 sn-mathphys-num.bst [2024/07/19 v1.1  bibliography style]
+Reallocating 'wiz_functions' (item size: 4) to 9000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+You've used 24 entries,
+            7485 wiz_defined-function locations,
+            1363 strings with 15513 characters,
+and the built_in function-call counts, 208239 in all, are:
+= -- 35632
+> -- 739
+< -- 266
++ -- 19139
+- -- 246
+* -- 7501
+:= -- 36994
+add.period$ -- 44
+call.type$ -- 24
+change.case$ -- 136
+chr.to.int$ -- 710
+cite$ -- 24
+duplicate$ -- 1000
+empty$ -- 5677
+format.name$ -- 607
+if$ -- 52179
+int.to.chr$ -- 2
+int.to.str$ -- 28
+missing$ -- 0
+newline$ -- 399
+num.names$ -- 120
+pop$ -- 623
+preamble$ -- 1
+purify$ -- 99
+quote$ -- 0
+skip$ -- 20508
+stack$ -- 0
+substring$ -- 22682
+swap$ -- 494
+text.length$ -- 262
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 892
+warning$ -- 0
+while$ -- 669
+width$ -- 0
+write$ -- 541

@@ -1,237 +1,338 @@
-%Version 3.1 December 2024
-% See section 11 of the User Manual for version history
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%                                                                 %%
-%% Please do not use \input{...} to include other tex files.       %%
-%% Submit your LaTeX manuscript as one .tex document.              %%
-%%                                                                 %%
-%% All additional figures and files should be attached             %%
-%% separately and not embedded in the \TeX\ document itself.       %%
-%%                                                                 %%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
-
-%%=======================================================%%
-%% to print line numbers in the margin use lineno option %%
-%%=======================================================%%
-
-%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-
-%%=========================================================================================%%
-%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
-%%=========================================================================================%%
-
-%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-
-%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
-%%The option is available for: sn-basic.bst, sn-chicago.bst%  
- 
-%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
-%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
-%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
-%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
-%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
-%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
-%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
-%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
-
-% Avance del estudio en Abancay. Plantilla de Springer Nature, versión 3.1.
+% Version 3.1 December 2024. Springer Nature, sn-mathphys-num.
+% Compilar con pdfLaTeX, BibTeX y dos pasadas de pdfLaTeX.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
-\usepackage{lmodern}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{booktabs}
+\usepackage{lmodern,graphicx,amsmath,amssymb,amsfonts,booktabs}
+\usepackage{xurl,placeins}
 \addto\captionsspanish{%
   \renewcommand{\refname}{Referencias}%
   \renewcommand{\figurename}{Fig.}%
   \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\abstractname}{Resumen}%
+  \renewcommand{\keywordname}{Palabras clave}%
 }
 \makeatletter
 \def\au@and{\ifnum\punctcount=2\ y\else\unskip, \advance\punctcount by -1 \fi}
 \makeatother
-\hypersetup{hypertexnames=false}
+\hypersetup{hypertexnames=false,bookmarksdepth=2,pdftitle={Generalización de YOLO26s para detectar baches en Abancay, Perú},
+ pdfauthor={Valentin Arenaza Ccaccya y Yerymay Rayme Pimentel}}
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
-
+\setlength{\tabcolsep}{3pt}
 \begin{document}
 
 \title[Generalización de YOLO26s en Abancay]{Evaluación de la capacidad de generalización de YOLO26s entrenado con diferentes conjuntos de datos para la detección de baches en vías urbanas de Abancay, Perú}
 \author{\fnm{Valentin} \sur{Arenaza Ccaccya}}
 \author{\fnm{Yerymay} \sur{Rayme Pimentel}}
-% Completar afiliaciones y correspondencia cuando los autores las confirmen.
+% Pendientes de confirmación por los autores: afiliación, correspondencia y contribuciones.
+
+\abstract{Las fotografías disponibles para entrenar detectores de baches suelen diferir de las que se obtienen en una inspección local. Evaluamos cómo varió la detección en Abancay, Perú, al entrenar YOLO26s con fotografías de distinta procedencia. A partir de los mismos pesos preentrenados, ajustamos cuatro modelos con Baches-Carreteras, HRP4K, una colección local de 70 fotografías de entrenamiento y la combinación de las tres fuentes. Reservamos diez secuencias locales para una prueba común con 88 fotografías y 160 anotaciones. El modelo combinado alcanzó una precisión media de 30,59\,\% al promediar diez umbrales de intersección sobre unión entre 0,50 y 0,95. Le siguieron el modelo local (28,38\,\%), Baches-Carreteras (22,31\,\%) y HRP4K (4,79\,\%). Con una confianza de 0,25 y un solapamiento mínimo de 0,50, el combinado localizó 99 instancias y produjo 74 falsas detecciones. El modelo local obtuvo la mayor precisión (63,00\,\%), con 63 aciertos y 37 falsas detecciones. Al excluir por turno cada secuencia de prueba, la ventaja del combinado sobre el local en F1 osciló entre 7,66 y 16,14 puntos porcentuales. En estas fotografías, combinar fuentes redujo las omisiones a costa de duplicar las falsas detecciones. La ausencia de escenas locales sin baches limita la estimación de la carga de revisión en recorridos urbanos completos.}
+
+\keywords{detección de baches, YOLO26s, generalización, aprendizaje por transferencia, inspección vial, Abancay}
 \maketitle
 
-\section{Introducción}\label{sec1}
+\section{Introducción}\label{sec:intro}
 
-Al recorrer a pie una calle de Abancay, una persona puede acercarse al borde de un bache y fotografiarlo desde varios ángulos. A unos pasos de distancia, la misma cavidad comparte el encuadre con vehículos, edificaciones y otros daños del pavimento. Una cámara fija en un vehículo, como la que emplearon Maeda et al.~\cite{Maeda_2018}, registra la vía desde una posición más estable. Estas formas de captura producen imágenes distintas incluso cuando el objeto de interés es el mismo.
+Una fotografía tomada desde un vehículo puede mostrar varios baches a distintas distancias. Para documentar el deterioro de la calzada interesa localizar cada uno, incluso cuando ocupa una fracción pequeña de la imagen. Maeda et al.~\cite{Maeda_2018} estudiaron esta tarea con fotografías de teléfonos inteligentes en Japón. La posterior colección RDD2022 reunió 47\,420 imágenes de seis países y distinguió los baches de tres tipos de grietas~\cite{Arya_2024_RDD2022}. Esa cobertura geográfica permite plantear una pregunta práctica para la inspección vial. ¿Qué capacidad conserva un detector cuando cambia el entorno en que se obtienen las fotografías?
 
-La diferencia importa al elegir los datos para un detector de baches. Una colección de primeros planos ofrece detalle de los bordes y del interior de la cavidad, pero aporta pocos ejemplos de cómo se ve el daño a distancia. Una vista amplia de la calzada incluye sombras, reparaciones y tapas de desagüe que también pueden presentar contornos oscuros. Hou et al.~\cite{Hou_2024} documentaron las dificultades que surgen al trasladar detectores de daños del pavimento entre escenarios con distribuciones visuales distintas. En Abancay interesa saber hasta qué punto la elección del conjunto de entrenamiento condiciona la localización de baches en las imágenes de sus calles.
+Los detectores de la familia YOLO estiman las ubicaciones y clases de los objetos en una sola pasada por la red~\cite{Redmon_2016}. Su desempeño puede variar con el fondo, la perspectiva y el tamaño aparente del daño. Hou et al.~\cite{Hou_2024} estudiaron la adaptación de detectores ante cambios de escenario, mientras que Wu et al.~\cite{Wu_2025} examinaron la dificultad de representar daños pequeños. Para la detección de baches en condiciones meteorológicas adversas, Jakubec et al.~\cite{Jakubec2024} incorporaron imágenes sintéticas y mecanismos de atención. Una estrategia al alcance de un equipo con pocos recursos de anotación consiste en incorporar fotografías de la propia zona de inspección. Su utilidad debe valorarse en escenas que el modelo no haya visto durante el ajuste.
 
-El objetivo del estudio es evaluar la capacidad de generalización de YOLO26s~\cite{YOLO26_doc} entrenado con diferentes conjuntos de datos para la detección de baches en vías urbanas de Abancay, Perú. Se mantiene fija la arquitectura y se varía la procedencia de las fotografías. La comparación principal considera dos fuentes externas, Baches-Carreteras y HRP4K, por separado y en combinación. La incorporación de fotografías locales se estudia aparte, pues introduce información de la ciudad durante el aprendizaje.
+En el Perú, el Ministerio de Transportes y Comunicaciones incluye los baches o huecos entre los deterioros que se registran en la conservación vial y, en pavimentos asfálticos, distingue niveles de gravedad según el diámetro~\cite{MTC2016}. La localización en una imagen cubre solo una parte de esa evaluación. En Lima, Peralta-Ireijo et al.~\cite{Peralta2024} compararon YOLOv5, YOLOv8 y MobileNetV2 con imágenes de vías de la capital. Queda por establecer cuánto aportan las fotografías de otra ciudad peruana cuando ya se dispone de miles de ejemplos de colecciones externas.
 
-\section{Antecedentes}\label{sec:estado_arte}
+En Abancay, la municipalidad provincial informó en julio de 2025 sobre trabajos de bacheo en la avenida Las Malvinas, en el centro poblado Las Américas, como parte del plan Bache Cero~\cite{Abancay2025}. El reporte documenta una intervención puntual. Para estimar la utilidad de un detector en la ciudad se necesita, además, conocer cuántos daños dejaría sin señalar y cuántas alertas tendría que descartar un inspector.
 
-Maeda et al.~\cite{Maeda_2018} reunieron 9\,053 imágenes de daños viales mediante un teléfono instalado en un automóvil. Más adelante, Arya et al.~\cite{Arya_2024_RDD2022} publicaron RDD2022, una colección de 47\,420 imágenes de seis países. En ella los baches constituyen una de cuatro categorías de daño. Para un estudio dedicado a una sola categoría, el tamaño total de una colección dice poco acerca de cuántas veces aparece el daño de interés o de cuánto espacio ocupa en la imagen.
+El objetivo de este estudio fue evaluar la generalización de YOLO26s a fotografías de vías urbanas de Abancay bajo cuatro configuraciones de entrenamiento. Comparamos dos fuentes externas por separado, una colección local y la unión de las tres. Al evaluar los cuatro modelos en idénticas secuencias reservadas, pudimos cuantificar tanto el balance entre omisiones y falsas detecciones como la influencia de cada secuencia sobre la comparación.
 
-Wu et al.~\cite{Wu_2025} estudiaron la detección de daños viales que ocupan regiones pequeñas de la fotografía. La distinción entre resolución y escala del objeto es particularmente pertinente en HRP4K. Chen et al.~\cite{Chen_HRP4K} emplearon cámaras instaladas en vehículos para registrar vías urbanas y rurales de China en alta resolución. En una vista de la carretera, una cavidad distante puede ocupar una fracción muy reducida del cuadro, aun cuando la imagen tenga varios millones de píxeles. Para comparar estas vistas con las de Abancay se midió el área relativa de cada anotación y la posición de su centro.
+\section{Materiales y métodos}\label{sec:metodos}
 
-\section{Metodología}\label{sec2}
+\subsection{Diseño y procedencia de las imágenes}
 
-Se adoptaron las etapas de comprensión del problema y de los datos e ingeniería de datos de CRISP-ML(Q)~\cite{Studer_2021}. El inventario, los gráficos y la preparación de las particiones se realizaron en el cuaderno \texttt{Killa\_Abancay.ipynb}. La unidad de observación es la fotografía. Cada caja delimitadora representa la aparición de un bache en una toma. Si la misma cavidad aparece en tres fotografías, aporta tres anotaciones al inventario.
+Realizamos un estudio comparativo de detección de una clase, \emph{bache}. La unidad de evaluación fue cada instancia anotada en una fotografía. Un mismo deterioro físico podía aparecer en varias tomas. Para los modelos entrenados con datos externos, la prueba mide la transferencia a una ciudad ajena al ajuste. Para los dos que incorporaron fotografías de Abancay, mide la generalización a otras secuencias de la misma colección.
 
-\subsection{Conjuntos de datos}\label{subsec:fuentes}
+\textbf{Baches-Carreteras.} Usamos la distribución de Duranishhh en Hugging Face, procedente del repositorio de Bisman-Singh-Dev~\cite{Duranishhh_Baches,Bisman_Pothole_2026}. La ficha no permite asignar una procedencia geográfica uniforme a las 4\,719 fotografías. De ellas, 4\,054 tenían una resolución de $640\times640$ píxeles.
 
-\textbf{Baches-Carreteras (BC).} Se utilizó la distribución de Duranishhh en Hugging Face, que reorganiza las imágenes y anotaciones del repositorio de Bisman-Singh-Dev~\cite{Duranishhh_Baches}. La copia local contiene 4\,719 fotografías y 7\,340 cajas. Predomina el formato cuadrado de $640\times640$ píxeles, con 4\,054 archivos. La ficha de la colección advierte que la procedencia individual de las fotografías está incompletamente documentada. Por ello se trata como una fuente de datos y no se le atribuye una única localidad.
+\textbf{HRP4K.} Chen et al.~\cite{Chen_HRP4K} obtuvieron imágenes de $3\,840\times2\,160$ píxeles desde un vehículo en Zhejiang, China. La colección completa incluye 6\,003 imágenes, 2\,000 de ellas sin baches. Los autores publicaron la versión 1.01 para corregir una carga incompleta~\cite{HRPZenodo}. En la copia utilizada, 1\,917 archivos de etiquetas de entrenamiento carecían de la fotografía correspondiente. Analizamos los 4\,086 pares disponibles. No se pudo identificar la versión exacta de esta copia.
 
-\textbf{HRP4K (HR).} La publicación describe 6\,003 imágenes, de las cuales 2\,000 muestran superficies sin baches~\cite{Chen_HRP4K}. En la copia disponible para este estudio se pudieron leer 4\,086 fotografías de $3840\times2160$ píxeles. El archivo de anotaciones de entrenamiento registra 4\,203 imágenes, pero solo 2\,286 tienen un JPG en la carpeta correspondiente. Las otras 1\,917 etiquetas se registraron por separado. El análisis de HRP4K se limita a las imágenes disponibles.
-
-\textbf{Abancay (AB).} Se tomaron 176 fotografías a pie, variando el ángulo y la distancia respecto de los baches. Los nombres de archivo identifican dos jornadas de captura, el 17 y el 26 de noviembre de 2026. Hay 169 fotografías horizontales de $4624\times3472$ píxeles y siete verticales con las dimensiones invertidas. Se utilizaron propuestas de recuadros asistidas por inteligencia artificial y la exportación local de anotaciones en formato YOLO. Esta contiene 339 cajas. No se dispone de una segunda anotación independiente para estimar la concordancia entre evaluadores.
+\textbf{Abancay.} La colección propia comprende 176 fotografías tomadas a pie en vías urbanas desde distintas distancias y ángulos. Las marcas temporales de los archivos corresponden al 17 y al 26 de noviembre de 2026. Hubo 169 tomas horizontales de $4\,624\times3\,472$ píxeles y siete verticales. Tras el etiquetado inicial con asistencia de inteligencia artificial, se revisaron y corrigieron manualmente las cajas en Roboflow. Todas las fotografías locales contienen al menos una anotación. La Fig.~\ref{fig:fuentes} ilustra las diferencias de encuadre.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/eda_22.png}
-\caption{Tres fotografías por fuente seleccionadas con semilla 42. Las filas corresponden a Baches-Carreteras~\cite{Duranishhh_Baches}, HRP4K~\cite{Chen_HRP4K} y Abancay. Los rectángulos amarillos reproducen las anotaciones. En la fila central, las fotografías de los extremos carecen de cajas.}\label{fig:muestras}
+\includegraphics[width=\linewidth]{figures/fuentes.pdf}
+\caption{Ejemplos de entrenamiento con una anotación por imagen. El rectángulo amarillo delimita la referencia. Las imágenes proceden de Baches-Carreteras~\cite{Duranishhh_Baches,Bisman_Pothole_2026}, HRP4K~\cite{Chen_HRP4K} y la colección propia de Abancay.}\label{fig:fuentes}
 \end{figure}
 
-En la fila inferior de la Fig.~\ref{fig:muestras}, la imagen central sitúa un bache entre vehículos estacionados. En la fotografía de la derecha, una sola caja abarca buena parte de la calzada visible. Esta variación dentro de la colección local justifica describir la distribución de tamaños, incluso cuando la resolución de las imágenes es prácticamente constante.
+\subsection{Caracterización y control de las anotaciones}
 
-\subsection{Análisis exploratorio de datos (EDA)}\label{subsec:eda}
-
-\subsubsection{Inventario y lectura de las etiquetas}
-
-Se vinculó cada JPG con el archivo TXT del mismo nombre. Las 8\,981 fotografías tenían un archivo de anotaciones asociado. Cada línea no vacía debía contener la clase 0 (\emph{bache}) y cuatro valores normalizados, correspondientes a las coordenadas del centro, el ancho y el alto de la caja~\cite{YOLO_formato}. Se verificó que los centros estuvieran dentro de la imagen y que las dimensiones fueran positivas y no excedieran la unidad. La Tabla~\ref{tab:inventario} recoge los recuentos previos a la eliminación de copias.
-
-\begin{table}[!htbp]
-\caption{Inventario de fotografías legibles y anotaciones por fuente. La última columna indica la proporción de fotos cuya etiqueta está vacía.}\label{tab:inventario}
-\centering
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-Fuente & Fotos & Cajas & Sin cajas & Sin cajas (\%)\\
-\midrule
-Baches-Carreteras & 4\,719 & 7\,340 & 22 & 0,47\\
-HRP4K & 4\,086 & 4\,748 & 1\,389 & 33,99\\
-Abancay & 176 & 339 & 0 & 0,00\\
-\midrule
-Total & 8\,981 & 12\,427 & 1\,411 & 15,71\\
-\botrule
-\end{tabular*}
-\end{table}
-
-Un TXT vacío asociado a una fotografía permite conservar la escena como ejemplo sin baches anotados. En cambio, una etiqueta sin su fotografía no aporta información visual. Contabilizar los 1\,917 archivos sin imagen como escenas vacías habría sobrestimado la presencia de ejemplos negativos en HRP4K.
-
-\subsubsection{Brillo y contraste de las escenas}
-
-Para cada fotografía se generó una copia en escala de grises de hasta $256\times256$ píxeles, conservando la proporción de sus lados. Se calculó el brillo como la media de las intensidades de gris y el contraste como su desviación estándar. Cada fotografía aportó un valor a cada distribución de la Fig.~\ref{fig:luz}.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/eda_12.png}
-\caption{Brillo y contraste globales por fuente en una escala de gris de 0 a 255. La línea naranja señala la mediana y los bordes de cada caja indican los cuartiles primero y tercero. Los valores atípicos se ocultaron en el gráfico y se conservaron en el cálculo.}\label{fig:luz}
-\end{figure}
-
-Las medianas de brillo de Abancay y BC fueron 148,53 y 155,25 niveles de gris, respectivamente. La mitad central de las fotos locales se concentró entre 144,16 y 153,55, mientras que en BC abarcó desde 130,87 hasta 176,25. HR presentó una mediana menor, de 107,40. El contraste mediano fue mayor en Abancay (51,45) que en HR (45,33) y BC (29,12). Un vehículo oscuro junto a una calzada iluminada puede elevar el contraste global aunque el borde de un bache apenas se distinga. Estas medidas caracterizan la composición de la escena completa.
-
-\subsubsection{Número de baches anotados por fotografía}
-
-En BC, 3\,496 de las 4\,719 fotografías tienen una sola caja (74,08\,\%). En HR, la proporción baja al 43,39\,\% y cerca de un tercio de las fotos carece de cajas. En Abancay, 85 imágenes contienen un solo recuadro y 91 contienen dos o más. La Fig.~\ref{fig:conteo} muestra las frecuencias relativas para que las diferencias de tamaño entre las colecciones no dominen la comparación.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.96\linewidth]{figures/eda_16.png}
-\caption{Distribución del número de cajas por fotografía. El denominador de cada serie es el total de imágenes de la fuente. La última categoría agrupa las fotografías con cinco o más recuadros.}\label{fig:conteo}
-\end{figure}
-
-La ausencia de fotografías locales sin baches anotados limita el alcance de la colección. Una imagen puede contener un bache y, a pocos metros, una tapa de desagüe. Ambas regiones están presentes en la misma escena, pero esa fotografía no representa un tramo de vía completamente libre de baches. La colección tampoco permite estimar qué proporción de las calles de Abancay presenta este tipo de daño.
-
-\subsubsection{Área relativa y posición de las cajas}
-
-Para una caja de ancho $w_i$ y alto $h_i$ en píxeles, sobre una fotografía de dimensiones $W_i$ y $H_i$, se calculó el porcentaje de superficie que ocupa el recuadro mediante la Ec.~\eqref{eq:area}.
+Antes de excluir duplicados, contabilizamos las imágenes sin anotaciones y la distribución del número de cajas por foto. Para comparar objetos en imágenes de distinta resolución calculamos el porcentaje de superficie de la fotografía ocupado por la caja $j$ de la imagen $i$,
 \begin{equation}
-a_i=100\,\frac{w_i}{W_i}\,\frac{h_i}{H_i}.
-\label{eq:area}
+ a_{ij}=100\,\frac{w_{ij}h_{ij}}{W_i H_i},
+ \label{eq:area}
 \end{equation}
-Los dos cocientes se obtienen directamente de las dimensiones normalizadas de la etiqueta. La medida incluye el pavimento que queda dentro del rectángulo y depende de la perspectiva. No se dispone de una referencia métrica que permita convertirla en superficie física del bache.
+donde $w_{ij}$ y $h_{ij}$ son su ancho y alto en píxeles y $W_i$ y $H_i$ las dimensiones de la imagen. La perspectiva impide inferir la superficie física del daño a partir de esa proporción. Para caracterizar las condiciones visuales calculamos la media y la desviación estándar de la intensidad en escala de grises de cada fotografía, con valores de 0 a 255 y miniaturas de hasta 256 píxeles por lado.
+
+Verificamos la clase, las dimensiones positivas y las coordenadas normalizadas del formato YOLO~\cite{YOLO_formato}. En las copias de trabajo de Baches-Carreteras recortamos al borde de la imagen 344 cajas con excesos de redondeo mayores que $10^{-7}$ y de hasta $10^{-6}$ en coordenadas relativas. Comparamos los archivos de imagen mediante SHA-256 y excluimos 13 copias idénticas de Baches-Carreteras. Ante una coincidencia se conservó un solo archivo, dando prioridad a la reserva externa, seguida de validación y entrenamiento. Esta comprobación detecta coincidencias binarias, aunque puede pasar por alto versiones recodificadas de una misma toma.
+
+\subsection{Separación por secuencias y prueba común}
+
+Para reducir la dependencia entre particiones agrupamos las tomas locales consecutivas, siguiendo el principio de separar observaciones relacionadas~\cite{Roberts2017}. Ordenamos los archivos cronológicamente e iniciamos una secuencia al transcurrir al menos 60 segundos entre tomas. Dos cambios de escena motivaron cortes adicionales antes de las fotografías 134 y 161. Se obtuvieron 20 secuencias. Los grupos 5, 12 y 17 se destinaron a validación y los grupos 1, 2, 3, 8, 11, 13, 15, 16, 18 y 20 a prueba. Los siete restantes se emplearon para entrenamiento.
+
+Conservamos las divisiones externas de entrenamiento y validación una vez depuradas. Las fotografías de prueba de esas fuentes quedaron fuera del experimento. Para el modelo combinado unimos las particiones homólogas sin reducir el número de ejemplos (Tabla~\ref{tab:datos}). Las 88 fotografías locales de prueba se mantuvieron separadas del entrenamiento y de la selección de pesos.
 
 \begin{table}[!htbp]
-\caption{Área relativa de las cajas como porcentaje de la fotografía. Cada anotación aporta una observación. P25 y P75 delimitan la mitad central de la distribución.}\label{tab:area}
-\centering
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\caption{Particiones efectivas. Cada par indica fotografías y cajas anotadas. Las cuatro filas comparten las mismas 160 referencias de prueba.}\label{tab:datos}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Fuente & Cajas & P25 (\%) & Mediana (\%) & P75 (\%)\\
+Modelo & Entrenamiento & Validación & Prueba\\
 \midrule
-Baches-Carreteras & 7\,340 & 1,408 & 6,644 & 23,451\\
-HRP4K & 4\,748 & 0,015 & 0,047 & 0,151\\
-Abancay & 339 & 0,415 & 1,204 & 3,739\\
+Baches-Carreteras & 3\,269 / 5\,330 & 720 / 993 & 88 / 160\\
+HRP4K & 2\,286 / 2\,790 & 900 / 1\,037 & 88 / 160\\
+Abancay local & 70 / 145 & 18 / 34 & 88 / 160\\
+Combinado & 5\,625 / 8\,265 & 1\,638 / 2\,064 & 88 / 160\\
 \botrule
 \end{tabular*}
 \end{table}
 
-La separación entre las distribuciones se aprecia incluso en sus cuartiles (Tabla~\ref{tab:area}). En HR, tres de cada cuatro cajas ocupan como máximo el 0,151\,\% de la fotografía. En Abancay, el primer cuartil ya alcanza el 0,415\,\%. A su vez, la mediana local queda por debajo del primer cuartil de BC. Elegir una fuente por la resolución de sus archivos dejaría fuera esta diferencia de escala.
+\subsection{Arquitectura y ajuste por transferencia}
+
+Partimos de los pesos \texttt{yolo26s.pt} preentrenados en COCO y adaptamos la salida a una clase. El extractor de YOLO26s incluye bloques convolucionales C3k2, agrupación espacial SPPF y atención C2PSA. La red fusiona características de tres escalas, con pasos de 8, 16 y 32 píxeles respecto de la entrada. La rama de predicción uno a uno permite inferencia de extremo a extremo sin la etapa de supresión de no máximos (NMS)~\cite{Jocher_2026,YOLO26_doc,Ultralytics_2026}. La Fig.~\ref{fig:protocolo} resume el diseño.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/eda_19.png}
-\caption{Centros normalizados de los recuadros. El origen se sitúa en la esquina superior izquierda. Cada punto corresponde a una caja y el eje vertical crece hacia abajo.}\label{fig:centros}
+\includegraphics[width=\linewidth]{figures/protocolo.pdf}
+\caption{Diseño del estudio y esquema funcional de YOLO26s. \textbf{a} Fotografías de entrenamiento y validación en cada ajuste. La selección se realizó por separado antes de evaluar la prueba común. \textbf{b} Extracción, fusión multiescala y salida del detector, según la configuración de Ultralytics~\cite{Ultralytics_2026}.}\label{fig:protocolo}
 \end{figure}
 
-La posición aporta otra lectura de las mismas escenas (Fig.~\ref{fig:centros}). En HR, 3\,935 de los 4\,748 centros se sitúan por debajo de la línea media horizontal ($y>0{,}5$). En Abancay ocurre con 259 de 339 y en BC con 3\,659 de 7\,340. Por tanto, HR se aproxima más a Abancay en la proporción de centros ubicados en la mitad inferior (82,88\,\% y 76,40\,\%) que BC (49,85\,\%). Esa proximidad en posición coexiste con una diferencia marcada en el área de las cajas.
+Ejecutamos un ajuste por configuración con semilla 42 en una GPU NVIDIA GeForce RTX 4060 Laptop, con Python 3.12.10, PyTorch 2.14.1 y Ultralytics 8.4.208. Usamos precisión mixta y una entrada nominal de $640\times640$ píxeles, con redimensionamiento proporcional y relleno. Como referencia para la resolución y el aprendizaje adoptamos el protocolo de Abbas et al.~\cite{Abbas2026} para YOLO26s en pavimentos. La tasa inicial fue $10^{-3}$, con tres épocas de calentamiento, descenso cosenoidal hacia $10^{-5}$ y decaimiento de pesos de $5\times10^{-4}$. El presupuesto de cómputo limitó cada ejecución a 50 épocas, frente a las 100 del estudio de referencia. Los registros suplementarios detallan los parámetros específicos de cada ajuste.
 
-\subsection{Preprocesamiento e ingeniería de datos}\label{subsec:ingenieria_datos}
+La parada temprana permite interrumpir el ajuste cuando la validación deja de mejorar~\cite{Prechelt1998}. Fijamos una paciencia de 15 épocas, conservando la proporción de 30 sobre 100 empleada por Almutairi et al.~\cite{Almutairi2026} en detección de baches. No se ensayaron otros valores de paciencia en Abancay. Se conservó el archivo \texttt{best.pt} con la mayor mAP50--95 de validación de cada ejecución.
 
-\subsubsection{Archivos duplicados y corrección de bordes}
+Durante el entrenamiento se aplicaron traslaciones de hasta el 10\,\%, cambios de escala de factor 0,5 a 1,5, inversión horizontal con probabilidad 0,5 y variaciones de tono, saturación y valor con parámetros 0,015, 0,7 y 0,4. El aumento por mosaico se activó con probabilidad 1 y se desactivó en las diez últimas épocas para finalizar con imágenes individuales~\cite{YOLO_aug,Ultralytics_2026}.
 
-Se calculó la huella SHA-256 de cada JPG antes de modificar su representación. Se identificaron 13 pares de archivos idénticos en BC. Dos pares compartían una fotografía entre el entrenamiento y la partición original de reserva. Se conservó una copia por par, con prioridad para la reserva, luego para la validación y finalmente para el entrenamiento. Entre archivos de la misma partición se mantuvo el primero en orden alfabético.
+Al guardar los pesos de cada época, una función de seguimiento (\texttt{on\_model\_save}) midió la exactitud por imagen sobre toda la validación y una muestra fija del entrenamiento. Para limitar el costo de esa medición se eligieron 100 fotos por ajuste, con cuotas proporcionales por fuente y presencia de baches. En el ajuste local se usaron las 70 disponibles. El entrenamiento utilizó todas las imágenes de la Tabla~\ref{tab:datos}. Para las curvas de pérdida sumamos los tres componentes registrados por época, correspondientes a localización de cajas, clasificación y error L1.
 
-Se excluyeron 12 copias del entrenamiento y una de la reserva original de BC. Quedaron 3\,269 fotografías disponibles para el muestreo de entrenamiento de esa fuente. La ficha de BC también documenta imágenes casi idénticas mediante una comparación perceptual~\cite{Duranishhh_Baches}. Una huella de archivo detecta copias exactas, pero puede cambiar al recomprimir una fotografía de la misma escena.
+\subsection{Criterios de evaluación}\label{sec:metricas}
 
-Para comprobar los límites de cada recuadro se reconstruyeron las esquinas a partir del centro y de las semidimensiones. En el inventario inicial, 424 cajas de BC rebasaban levemente algún borde. De ellas, 265 pertenecían a fotografías incluidas en las listas finales. Se ajustaron las coordenadas de esas cajas al intervalo $[0,1]$ y se recalcularon el centro y las dimensiones en las copias de trabajo. El procedimiento detiene la exportación si el exceso supera $10^{-6}$ en coordenadas normalizadas. Los originales se conservaron intactos.
+Para cada caja predicha $B$ y cada referencia $G$ de una imagen calculamos la intersección sobre unión (IoU)~\cite{Everingham_2010},
+\begin{equation}
+ \operatorname{IoU}(B,G)=\frac{|B\cap G|}{|B\cup G|}.
+ \label{eq:iou}
+\end{equation}
+En orden decreciente de confianza, cada predicción se asignó a la referencia libre de mayor IoU si alcanzaba el umbral $t$~\cite{Ultralytics_2026}. Cada correspondencia contó como verdadero positivo (VP). Una predicción sin correspondencia fue un falso positivo (FP) y una referencia sin asignar, un falso negativo (FN). Una caja con solapamiento insuficiente puede producir simultáneamente un FP y un FN.
 
-\subsubsection{Agrupación de las fotografías locales}
+Como punto de comparación común fijamos la confianza en 0,25 y $t=0{,}50$, sin ajustar estos umbrales a las fotografías de prueba. A partir de los conteos acumulados en las 88 fotos obtuvimos la precisión $P$, la sensibilidad o exhaustividad (\emph{recall}) $R$ y su media armónica $F_1$~\cite{Everingham_2010,Ultralytics_2026},
+\begin{equation}
+ P=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FP}},\qquad
+ R=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FN}},\qquad
+ F_1=\frac{2\mathrm{VP}}{2\mathrm{VP}+\mathrm{FP}+\mathrm{FN}}.
+ \label{eq:f1}
+\end{equation}
 
-Una división aleatoria por archivo podría separar dos vistas sucesivas de un mismo bache. Se adoptó por ello una partición por grupos~\cite{Grupos}. Se ordenaron las tomas por la fecha y la hora de sus nombres originales y se inició una secuencia después de cada pausa de al menos 60 segundos. La revisión visual de la secuencia más larga motivó dos cortes adicionales antes de las fotografías 134 y 161 por cambios de escena.
+En una evaluación separada admitimos detecciones desde una confianza de 0,001 para construir las curvas de precisión y sensibilidad. Sea $p_t(r)$ la envolvente de precisión interpolada en la sensibilidad $r$ para el umbral $t$ de la Ec.~\eqref{eq:iou}. La implementación de Ultralytics integra esa curva por trapecios en 101 puntos equidistantes~\cite{Ultralytics_2026}. Para la única clase, la precisión media en $t$ se calculó como
+\begin{equation}
+ \mathrm{AP}_{t}=\frac{1}{200}\sum_{j=0}^{99}
+ \left[p_t\!\left(\frac{j}{100}\right)+p_t\!\left(\frac{j+1}{100}\right)\right].
+ \label{eq:ap}
+\end{equation}
+Según la Ec.~\eqref{eq:ap}, la mAP50 equivale a $\mathrm{AP}_{0{,}50}$. Como criterio principal usamos los diez umbrales de IoU del protocolo COCO~\cite{COCOeval}, que exigen una localización progresivamente más ajustada,
+\begin{equation}
+ \mathrm{mAP}_{50\text{--}95}=\frac{1}{10}\sum_{k=0}^{9}\mathrm{AP}_{0{,}50+0{,}05k}.
+ \label{eq:map}
+\end{equation}
 
-Se obtuvieron 20 secuencias. Los grupos 7 y 10, que incluían tomas examinadas previamente, se asignaron al subconjunto de adaptación. Con semilla 42 se seleccionaron diez grupos que incluían ambos y sumaban 88 imágenes. Las otras diez secuencias se reservaron completas. Ningún grupo aparece en ambos subconjuntos.
+Definimos además la exactitud por imagen $A$ como la proporción de fotografías en las que se detectaron todas las referencias y no hubo predicciones sobrantes,
+\begin{equation}
+ A=\frac{1}{N}\sum_{i=1}^{N}
+ \mathbf{1}\{\mathrm{FP}_i=0\ \land\ \mathrm{FN}_i=0\}.
+ \label{eq:exactitud}
+\end{equation}
+Aquí $N$ es el número de fotografías y $\mathbf{1}$ vale uno cuando se cumple la condición. Este indicador propio penaliza por igual una foto con un error y otra con varios. En una imagen sin baches exige que el modelo no produzca detecciones.
 
-Las dos partes tienen igual número de fotografías, pero contienen 179 y 160 anotaciones, respectivamente. En la reserva, una sola secuencia reúne 27 fotos y 62 cajas, el 38,75\,\% de sus anotaciones. Esta concentración importa porque varias vistas seguidas pueden corresponder a la misma cavidad. Los intervalos entre fotografías aproximan tramos del recorrido y no garantizan que cada grupo corresponda a una calle distinta.
+Por secuencia calculamos la fracción de referencias omitidas y los FP por fotografía. Para medir cuánto influía cada grupo en los resultados, retiramos una secuencia completa por vez y volvimos a calcular la Ec.~\eqref{eq:f1} sobre las otras nueve, sin reentrenar. Las diferencias entre modelos se calcularon siempre sobre las mismas fotos y antes del redondeo. Los extremos de las diez estimaciones son rangos descriptivos de sensibilidad a la composición de la prueba.
 
-\subsubsection{Composición de los conjuntos preparados}
+\FloatBarrier
+\section{Resultados}\label{sec:resultados}
 
-Se fijó el tamaño de cada conjunto en 2\,286 fotografías, la cantidad disponible para entrenamiento en HR. Se barajaron por separado las listas depuradas de BC y HR con semilla 42. Para E1 se tomó una muestra de BC sin reemplazo. E2 contiene todas las fotografías disponibles del entrenamiento de HR. E3 reúne las primeras 1\,143 de cada lista. En E4 se sustituyeron las últimas 44 de cada mitad por las 88 fotografías locales destinadas a adaptación (Tabla~\ref{tab:seleccion}).
+\subsection{Escala y frecuencia de los baches}
+
+El inventario inicial reunió 8\,981 fotografías y 12\,427 anotaciones (Tabla~\ref{tab:eda}). La caja mediana ocupaba el 0,047\,\% de la imagen en HRP4K, el 1,204\,\% en Abancay y el 6,644\,\% en Baches-Carreteras. Incluso el tercer cuartil de HRP4K quedó por debajo del primer cuartil local. La Fig.~\ref{fig:distribucion} muestra cómo varió la escala a lo largo de la distribución.
 
 \begin{table}[!htbp]
-\caption{Composición de las cuatro selecciones de 2\,286 fotografías. BC, HR y AB indican el número de fotos por fuente. Las dos últimas columnas describen las anotaciones de cada selección.}\label{tab:seleccion}
-\centering
+\caption{Inventario previo a la depuración. Se indica el número de fotos sin cajas y con una sola caja. El área corresponde a la mediana y los cuartiles primero y tercero de la Ec.~\eqref{eq:area}, en porcentaje.}\label{tab:eda}
+\centering\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Selección & BC & HR & AB & Cajas & Fotos sin cajas\\
+Fuente & Fotos & Cajas & Sin cajas & Una caja & Área [Q1--Q3]\\
 \midrule
-E1 & 2\,286 & 0 & 0 & 3\,710 & 13\\
-E2 & 0 & 2\,286 & 0 & 2\,790 & 789\\
-E3 & 1\,143 & 1\,143 & 0 & 3\,117 & 398\\
-E4 & 1\,099 & 1\,099 & 88 & 3\,175 & 386\\
+Baches-Carreteras & 4\,719 & 7\,340 & 22 & 3\,496 & 6,644 [1,408--23,451]\\
+HRP4K & 4\,086 & 4\,748 & 1\,389 & 1\,773 & 0,047 [0,015--0,151]\\
+Abancay & 176 & 339 & 0 & 85 & 1,204 [0,415--3,739]\\
 \botrule
 \end{tabular*}
 \end{table}
 
-Igualar el número de fotografías deja diferencias en la información disponible. E1 contiene 920 anotaciones más que E2. La proporción de fotos sin cajas pasa del 0,57\,\% en E1 al 34,51\,\% en E2. En las selecciones mixtas, E3 y E4 comparten 2\,198 imágenes. Las 88 fotografías externas retiradas sumaban 121 cajas y las 88 locales aportan 179. La sustitución cambia a la vez la procedencia de las escenas y la densidad de anotaciones.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/distribucion.pdf}
+\caption{Distribuciones antes de la depuración. \textbf{a} Porcentaje de fotos según el número de cajas en cada fuente. \textbf{b} Porcentaje acumulado de cajas cuya área relativa es menor o igual al valor indicado en el eje horizontal logarítmico.}\label{fig:distribucion}
+\end{figure}
+
+En Abancay, 91 de las 176 fotos contenían más de un bache anotado. En Baches-Carreteras predominaban las fotos con una sola caja y en HRP4K cerca de un tercio de las imágenes carecía de anotaciones. También hubo diferencias de luminosidad. La mediana de la intensidad media fue de 155,25 en Baches-Carreteras, 107,40 en HRP4K y 148,53 en Abancay. Las medianas de la desviación estándar fueron 29,12, 45,33 y 51,45, respectivamente.
+
+\subsection{Aprendizaje y selección de pesos}
+
+Los cuatro entrenamientos completaron 50 épocas sin activar la parada temprana. En los ajustes local y combinado, la mejor mAP50--95 de validación se obtuvo en la época 48 (Tabla~\ref{tab:tiempo}). Al final, la diferencia respecto del máximo fue de 0,38 y 0,04 puntos porcentuales, respectivamente. Aunque las últimas épocas aportaron mejoras en ambos casos, las curvas no permiten determinar si prolongar el entrenamiento habría mejorado el desempeño en la prueba.
+
+\begin{table}[!htbp]
+\caption{Duración de los ajustes, incluido el seguimiento por época. La mAP50--95 de la Ec.~\eqref{eq:map} se expresa en porcentaje y corresponde a la validación propia de cada modelo.}\label{tab:tiempo}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Modelo & Tiempo (h:min:s) & Mejor época & Máxima & Final\\
+\midrule
+Baches-Carreteras & 02:56:55 & 39 & 65,61 & 64,61\\
+HRP4K & 04:14:36 & 38 & 19,02 & 18,61\\
+Abancay local & 00:16:47 & 48 & 22,89 & 22,51\\
+Combinado & 06:43:14 & 48 & 41,68 & 41,64\\
+\botrule
+\end{tabular*}
+\end{table}
+
+La pérdida descendió con rapidez en las primeras épocas del modelo local (Fig.~\ref{fig:aprendizaje}). Su exactitud de validación cambió en escalones de 5,56 puntos porcentuales, el peso de una fotografía entre 18. En la validación combinada, 302 de las 1\,638 fotos carecían de baches. Esa diferencia de composición afecta a la interpretación de la exactitud, pues una predicción vacía puede constituir un acierto en esas fotografías.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/eda_37.png}
-\caption{Comprobación visual después del preprocesamiento. Se leyó una imagen con anotaciones de cada fuente y se dibujaron las cajas a partir de los TXT finales. De izquierda a derecha, Baches-Carreteras~\cite{Duranishhh_Baches}, HRP4K~\cite{Chen_HRP4K} y Abancay.}\label{fig:revision}
+\includegraphics[width=\linewidth]{figures/aprendizaje.pdf}
+\caption{Evolución por época sin suavizado. \textbf{a, b} Suma de pérdidas en entrenamiento y validación. \textbf{c, d} Exactitud por imagen en el subconjunto fijo de entrenamiento y en la validación completa. \textbf{e, f} Precisión media de validación para uno y diez umbrales de IoU. Los conjuntos de validación difieren entre ajustes.}\label{fig:aprendizaje}
 \end{figure}
 
-\subsubsection{Verificación de los archivos preparados}
+\subsection{Desempeño en las fotografías de Abancay}
 
-La validación conserva 720 fotografías de BC en E1 y 900 de HR en E2. E3 y E4 comparten la unión de ambas listas, con 1\,620 imágenes. Las 88 fotografías locales reservadas forman una única lista común, separada de las listas de entrenamiento y validación. Las particiones de reserva originales de las fuentes externas quedaron fuera de estas selecciones.
+El modelo combinado obtuvo la mayor mAP50--95 en la prueba común, seguido del modelo local (Tabla~\ref{tab:prueba}). Entre ambos hubo una diferencia de 2,21 puntos porcentuales en mAP50--95 y de 5,11 en mAP50. A confianza fija, el modelo local alcanzó la mayor precisión. De sus 100 predicciones, 63 coincidieron con una referencia. El combinado emitió 173 predicciones y acertó en 99.
 
-Se exportaron cuatro configuraciones YAML y sus listas de rutas. En conjunto hacen referencia a 6\,368 fotografías distintas. Para cada selección se comprobó que las huellas no se repitieran entre particiones, que los TXT fueran legibles y que se conservara el número de anotaciones de cada foto. La Fig.~\ref{fig:revision} ilustra la lectura de las etiquetas después del ajuste de bordes. La preparación mantuvo la resolución de los JPG y no generó imágenes aumentadas.
+\begin{table}[!htbp]
+\caption{Resultados en las 88 fotografías de Abancay, en porcentaje. $P$, $R$, $F_1$ y la exactitud por imagen $A$ corresponden a confianza 0,25 e IoU 0,50. La negrita señala el máximo de cada columna.}\label{tab:prueba}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Modelo & mAP50--95 & mAP50 & $P$ & $R$ & $F_1$ & $A$\\
+\midrule
+Baches-Carreteras & 22,31 & 45,31 & 57,02 & 40,63 & 47,45 & 26,14\\
+HRP4K & 4,79 & 11,36 & 15,38 & 20,00 & 17,39 & 10,23\\
+Abancay local & 28,38 & 53,79 & \textbf{63,00} & 39,38 & 48,46 & 20,45\\
+Combinado & \textbf{30,59} & \textbf{58,89} & 57,23 & \textbf{61,88} & \textbf{59,46} & \textbf{36,36}\\
+\botrule
+\end{tabular*}
+\end{table}
 
-\clearpage
+La diferencia entre las curvas local y combinada se aprecia en el tramo intermedio de sensibilidad (Fig.~\ref{fig:pr}). Al fijar la confianza, el combinado ganó 22,50 puntos de sensibilidad frente al local y perdió 5,77 puntos de precisión. Baches-Carreteras alcanzó una sensibilidad cercana a la del modelo local y dejó cinco fotografías más sin errores, pese a obtener una mAP50--95 menor.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/precision.pdf}
+\caption{Precisión y sensibilidad en la prueba común. \textbf{a} Curvas al variar la confianza con IoU mínima de 0,50. \textbf{b} Resultados al fijar la confianza en 0,25. BC identifica a Baches-Carreteras, HR a HRP4K, Local a Abancay y Mezcla al combinado.}\label{fig:pr}
+\end{figure}
+
+\subsection{Falsas detecciones y omisiones}
+
+Frente al modelo local, el combinado redujo las omisiones de 97 a 61 y duplicó las falsas detecciones, de 37 a 74 (Fig.~\ref{fig:matrices}). La diferencia neta fue de 36 aciertos adicionales y 37 falsas alertas más. En 67 de las 88 fotos el combinado localizó al menos una instancia, pero solo en 32 acertó en todas sin añadir cajas erróneas. Según el criterio de la Ec.~\eqref{eq:exactitud}, los otros modelos resolvieron por completo 23 fotos en Baches-Carreteras, 18 en el ajuste local y nueve en HRP4K.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/matrices.pdf}
+\caption{Matrices de detección con confianza 0,25 e IoU 0,50. La fila superior contiene los VP y FP. La celda inferior izquierda indica los FN. El guion señala que no se enumeran verdaderos negativos del fondo en la detección de objetos.}\label{fig:matrices}
+\end{figure}
+
+En el modelo entrenado con HRP4K coincidieron la menor sensibilidad y el mayor número de falsas alertas. De 208 predicciones, 32 alcanzaron el solapamiento requerido con alguna referencia disponible. El detector produjo en promedio dos falsas alertas por fotografía, frente a 0,84 del combinado y 0,42 del local.
+
+\subsection{Variación entre secuencias}
+
+El combinado encontró las 11 instancias de la secuencia 11 y produjo un FP en ocho fotos. En la secuencia 13 solo localizó cuatro de 16 (Fig.~\ref{fig:secuencias}). Dos grupos concentraron buena parte de la diferencia entre las configuraciones con datos locales. En la secuencia 16, el combinado consiguió 12 aciertos y el local dos. En la 18, con 62 anotaciones, los conteos fueron 43 y 27, respectivamente. Juntas, ambas secuencias reunieron 89 de las 160 referencias y explicaron 26 de los 36 aciertos netos adicionales.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/secuencias.pdf}
+\caption{Errores en cada secuencia local. Entre paréntesis se indican fotos y cajas. \textbf{a} Porcentaje de cajas omitidas. \textbf{b} Falsas detecciones por foto. El tono más oscuro indica más errores dentro de cada panel. Las columnas siguen las abreviaturas de la Fig.~\ref{fig:pr}.}\label{fig:secuencias}
+\end{figure}
+
+El combinado conservó la mayor puntuación $F_1$ al retirar cualquiera de las diez secuencias (Tabla~\ref{tab:sensible}). La ventaja frente al local fue mínima al excluir la secuencia 16 (7,66 puntos) y máxima al excluir la 20 (16,14 puntos). La amplitud de estos cambios muestra cuánto depende la magnitud de la diferencia de las escenas evaluadas. Los rangos no son intervalos de confianza.
+
+\begin{table}[!htbp]
+\caption{Mínimos y máximos en las diez evaluaciones que omiten una secuencia por turno. Los porcentajes se calculan sobre los conteos de las nueve secuencias restantes.}\label{tab:sensible}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Modelo & Precisión & Sensibilidad & $F_1$\\
+\midrule
+Baches-Carreteras & 53,26--62,11 & 37,40--44,36 & 43,95--51,75\\
+HRP4K & 12,63--19,44 & 16,78--24,49 & 14,41--20,22\\
+Abancay local & 58,06--67,78 & 34,35--45,86 & 43,48--54,71\\
+Combinado & 54,66--59,59 & 57,14--65,97 & 56,28--62,37\\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Comparación visual de las detecciones}
+
+Seleccionamos tres fotografías para ilustrar distintos tipos de error (Fig.~\ref{fig:escenas}). En la primera, Baches-Carreteras señaló dos zonas próximas a los baches, pero ninguna caja alcanzó la IoU exigida. El combinado localizó ambos. En la segunda, el modelo local distinguió correctamente las dos referencias contiguas, mientras que el combinado generó dos predicciones sin correspondencia válida. En la tercera, ambos localizaron las cuatro referencias y el combinado añadió dos cajas. Estos ejemplos ilustran por qué contar los rectángulos predichos resulta insuficiente para evaluar la localización.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/escenas.pdf}
+\caption{Predicciones sobre las mismas fotografías de Abancay. La primera fila muestra las referencias en amarillo y las restantes, las predicciones en celeste con confianza mínima de 0,25. Las columnas \textbf{a}, \textbf{b} y \textbf{c} corresponden a las imágenes 11, 24 y 53 del registro de prueba. La selección es ilustrativa.}\label{fig:escenas}
+\end{figure}
+
+\section{Discusión}\label{sec:discusion}
+
+\subsection{Procedencia de las imágenes y generalización}
+
+Con 70 fotografías de entrenamiento, el modelo local superó en mAP50--95 a los dos entrenados exclusivamente con datos externos. Baches-Carreteras, con 3\,269 imágenes de entrenamiento, pasó de 65,61\,\% en su validación de origen a 22,31\,\% en la prueba común. El resultado de validación habría sobreestimado su desempeño en Abancay.
+
+Una explicación plausible es la semejanza entre las condiciones de captura del entrenamiento local y las de la prueba. El ángulo desde el que se observa el pavimento y la distancia a la cámara cambian la forma y la escala aparentes del bache. La mediana del área relativa de las cajas fue unas 26 veces mayor en Abancay que en HRP4K. El redimensionamiento a una entrada común conserva buena parte de esa diferencia relativa. La dificultad de representar daños pequeños descrita por Wu et al.~\cite{Wu_2025} y los cambios de perspectiva estudiados por Hou et al.~\cite{Hou_2024} ofrecen mecanismos compatibles con esta observación.
+
+Sin embargo, la escala por sí sola no permite explicar el orden de los modelos. Las colecciones también difieren en luminosidad, frecuencia de imágenes sin daños y criterios de delimitación. A ello se suma que faltaba parte del entrenamiento original de HRP4K~\cite{Chen_HRP4K}. Se desconoce si las imágenes ausentes tenían la misma distribución de distancias y tipos de escena que las disponibles. Por tanto, el resultado de HRP4K caracteriza el subconjunto utilizado en este estudio.
+
+\subsection{Consecuencias de combinar las fuentes}
+
+Las 70 fotografías locales representaron apenas el 1,24\,\% del entrenamiento combinado. La unión alcanzó la mayor sensibilidad en la prueba y el mejor $F_1$ en las diez exclusiones por secuencia. Es posible que la variedad de encuadres y fondos externos complementara las vistas locales. Jakubec et al.~\cite{Jakubec2024} estudiaron la diversidad visual mediante condiciones meteorológicas sintetizadas. Aquí la variación provino de colecciones distintas y se acompañó de cambios en su tamaño y composición. Para estimar el aporte marginal de esas 70 imágenes faltaría comparar la unión de las dos fuentes externas con esa misma unión más las fotos locales, manteniendo fija la validación.
+
+Un inspector que examine cada alerta tendría que revisar 73 cajas más con el combinado que con el local en estas 88 fotos. A cambio, encontraría 36 instancias adicionales en términos netos. La Fig.~\ref{fig:pr} indica que el balance también depende del umbral. Para elegirlo se necesitaría una validación local que incluya tramos sin daños y un criterio explícito sobre el costo de una omisión frente al de revisar una alerta.
+
+\subsection{Alcance de la evidencia}
+
+Las fotografías locales proceden de dos jornadas y todas contienen baches. Es posible calcular falsas detecciones en esas escenas, pero queda abierta la frecuencia de alertas en recorridos con largos tramos de pavimento intacto. En contraste, Almutairi et al.~\cite{Almutairi2026} incluyeron escenas negativas para estudiar falsas alarmas. La prueba actual tampoco permite estimar la prevalencia de baches en Abancay ni la gravedad del deterioro que contempla el manual peruano~\cite{MTC2016}.
+
+Sin identificadores de cada bache ni una división por calles, varias secuencias podrían contener vistas del mismo daño. La concentración de referencias en pocos grupos aconseja interpretar con cautela los resultados por fotografía~\cite{Roberts2017}. La revisión manual de las etiquetas tampoco aporta una medida de concordancia entre anotadores. Los errores de delimitación pueden afectar sobre todo a la mAP con umbrales de IoU altos.
+
+Por último, hubo una ejecución por configuración. Variaron el volumen de datos, la composición de la validación y algunos parámetros de ajuste. Por ello, no se puede aislar el efecto causal de cada factor ni estimar la variabilidad entre semillas.
+
+\section{Conclusiones}\label{sec:conclusiones}
+
+En las diez secuencias reservadas de Abancay, YOLO26s entrenado con las tres fuentes alcanzó la mayor mAP50--95 (30,59\,\%) y el mayor $F_1$ (59,46\,\%). El entrenamiento exclusivamente local obtuvo la mayor precisión al fijar la confianza en 0,25 y superó en mAP50--95 a ambos ajustes externos. En estas condiciones, la ventaja del modelo combinado consistió principalmente en reducir las omisiones, con el costo de duplicar las falsas detecciones respecto del local.
+
+Para determinar si esa ventaja se mantiene en una inspección urbana, la siguiente evaluación debería reservar calles y fechas completas, incorporar recorridos sin baches y registrar la identidad de cada daño. Así sería posible medir cuántos baches distintos se recuperan por recorrido y cuántas alertas debe revisar el personal de mantenimiento.
+
+\backmatter
+\section*{Declaraciones}
+
+\bmhead{Financiación}
+La presente investigación no recibió financiación externa.
+
+\bmhead{Conflictos de interés}
+Los autores declaran que no existen conflictos de interés.
+
+\bmhead{Disponibilidad de datos y código}
+Se prevé publicar los datos propios y el código fuente en \url{https://github.com/valexall/killa}. Las colecciones externas se consultan en sus fuentes originales~\cite{Duranishhh_Baches,Bisman_Pothole_2026,HRPZenodo}, sujetas a las condiciones de uso de sus titulares.
+
+\bmhead{Material suplementario}
+El archivo \texttt{Material\_suplementario.zip} reúne configuraciones, historiales, curvas, conteos por foto y por secuencia y los resultados al excluir cada grupo.
+
+\bmhead{Asistencia tecnológica}
+Se corrigieron manualmente en Roboflow las etiquetas propuestas por inteligencia artificial. ChatGPT y Codex (OpenAI) asistieron en la programación, la verificación de resultados, las figuras, la búsqueda bibliográfica y la redacción.
+
+% Incorporar la declaración de contribuciones al confirmar las funciones de cada autor.
+\setlength{\bibsep}{0.70em plus 0.05em minus 0.10em}
+\interlinepenalty=10000
 \bibliography{sn-bibliography}
 \end{document}

@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{24}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -62,6 +62,42 @@
 \endbibitem
 
 %%% 2
+\bibitem[\protect\citeauthoryear{Arya et~al.}{2024}]{Arya_2024_RDD2022}
+\begin{barticle}
+\bauthor{\bsnm{Arya}, \binits{D.}},
+\bauthor{\bsnm{Maeda}, \binits{H.}},
+\bauthor{\bsnm{Ghosh}, \binits{S.K.}},
+\bauthor{\bsnm{Toshniwal}, \binits{D.}},
+\bauthor{\bsnm{Sekimoto}, \binits{Y.}}:
+\batitle{{RDD2022}: A multi-national image dataset for automatic road damage
+  detection}.
+\bjtitle{Geoscience Data Journal}
+\bvolume{11}(\bissue{4}),
+\bfpage{846}--\blpage{862}
+(\byear{2024})
+\doiurl{10.1002/gdj3.260}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Redmon et~al.}{2016}]{Redmon_2016}
+\begin{bchapter}
+\bauthor{\bsnm{Redmon}, \binits{J.}},
+\bauthor{\bsnm{Divvala}, \binits{S.}},
+\bauthor{\bsnm{Girshick}, \binits{R.}},
+\bauthor{\bsnm{Farhadi}, \binits{A.}}:
+\bctitle{You only look once: Unified, real-time object detection}.
+In: \bbtitle{2016 IEEE Conference on Computer Vision and Pattern Recognition
+  ({CVPR})},
+pp. \bfpage{779}--\blpage{788}.
+\bpublisher{IEEE},
+\blocation{Piscataway, NJ}
+(\byear{2016}).
+\doiurl{10.1109/CVPR.2016.91}
+\end{bchapter}
+\endbibitem
+
+%%% 4
 \bibitem[\protect\citeauthoryear{Hou et~al.}{2024}]{Hou_2024}
 \begin{barticle}
 \bauthor{\bsnm{Hou}, \binits{Y.}},
@@ -77,34 +113,6 @@
 \bfpage{11974}
 (\byear{2024})
 \doiurl{10.3390/app142411974}
-\end{barticle}
-\endbibitem
-
-%%% 3
-\bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO26_doc}
-\begin{botherref}
-\oauthor{\bsnm{{Ultralytics}}}:
-{YOLO26} Models, Benchmarks and Usage Examples.
-Consulta del 16 de diciembre de 2026.
-\url{https://docs.ultralytics.com/models/yolo26/}
-\end{botherref}
-\endbibitem
-
-%%% 4
-\bibitem[\protect\citeauthoryear{Arya et~al.}{2024}]{Arya_2024_RDD2022}
-\begin{barticle}
-\bauthor{\bsnm{Arya}, \binits{D.}},
-\bauthor{\bsnm{Maeda}, \binits{H.}},
-\bauthor{\bsnm{Ghosh}, \binits{S.K.}},
-\bauthor{\bsnm{Toshniwal}, \binits{D.}},
-\bauthor{\bsnm{Sekimoto}, \binits{Y.}}:
-\batitle{{RDD2022}: A multi-national image dataset for automatic road damage
-  detection}.
-\bjtitle{Geoscience Data Journal}
-\bvolume{11}(\bissue{4}),
-\bfpage{846}--\blpage{862}
-(\byear{2024})
-\doiurl{10.1002/gdj3.260}
 \end{barticle}
 \endbibitem
 
@@ -125,7 +133,93 @@ Consulta del 16 de diciembre de 2026.
 \endbibitem
 
 %%% 6
-\bibitem[\protect\citeauthoryear{Chen et~al.}{2026}]{Chen_HRP4K}
+\bibitem[\protect\citeauthoryear{Jakubec et~al.}{2024}]{Jakubec2024}
+\begin{barticle}
+\bauthor{\bsnm{Jakubec}, \binits{M.}},
+\bauthor{\bsnm{Lieskovska}, \binits{E.}},
+\bauthor{\bsnm{Bucko}, \binits{B.}},
+\bauthor{\bsnm{Zabovska}, \binits{K.}}:
+\batitle{Pothole detection in adverse weather: leveraging synthetic images and
+  attention-based object detection methods}.
+\bjtitle{Multimedia Tools and Applications}
+\bvolume{83},
+\bfpage{86955}--\blpage{86982}
+(\byear{2024})
+\doiurl{10.1007/s11042-024-19723-6}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{{Ministerio de Transportes y
+  Comunicaciones}}{2016}]{MTC2016}
+\begin{botherref}
+\oauthor{\bsnm{{Ministerio de Transportes y Comunicaciones}}}:
+Manual de Carreteras: Mantenimiento o Conservaci{\'o}n Vial.
+Direcci{\'o}n General de Caminos y Ferrocarriles, Lima, Per{\'u}.
+Resoluciones Directorales 08-2014-MTC/14 y 05-2016-MTC/14. Baches (huecos), p.
+  98
+(2016).
+\url{https://portal.mtc.gob.pe/transportes/caminos/normas_carreteras/MTC%20NORMAS/ARCH_PDF/MAN_9%20MCV-2014_2016.pdf#page=99}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Peralta-Ireijo et~al.}{2024}]{Peralta2024}
+\begin{bchapter}
+\bauthor{\bsnm{Peralta-Ireijo}, \binits{S.}},
+\bauthor{\bsnm{Chavez-Arias}, \binits{B.}},
+\bauthor{\bsnm{Ugarte}, \binits{W.}}:
+\bctitle{Deepbrokenhighways: Road damage recognition system using convolutional
+  neural networks}.
+In: \bbtitle{Proceedings of the 26th International Conference on Enterprise
+  Information Systems ({ICEIS})},
+vol. \bseriesno{1},
+pp. \bfpage{739}--\blpage{746}.
+\bpublisher{SciTePress},
+\blocation{Set{\'u}bal, Portugal}
+(\byear{2024}).
+\doiurl{10.5220/0012685600003690}
+\end{bchapter}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{{Municipalidad Provincial de
+  Abancay}}{2025}]{Abancay2025}
+\begin{botherref}
+\oauthor{\bsnm{{Municipalidad Provincial de Abancay}}}:
+Municipalidad de {Abancay} intensifica trabajos de bacheo en la avenida {Las
+  Malvinas} como parte del plan {Bache Cero}.
+Nota de prensa del 8 de julio
+(2025).
+\url{https://www.gob.pe/institucion/muniabancay/noticias/1205268-municipalidad-de-abancay-intensifica-trabajos-de-bacheo-en-la-avenida-las-malvinas-como-parte-del-plan-bache-cero}
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{{Duranishhh}}{}]{Duranishhh_Baches}
+\begin{botherref}
+\oauthor{\bsnm{{Duranishhh}}}:
+Baches en carreteras: 4.719 im{\'a}genes con 7.340 baches marcados.
+Hugging Face, conjunto de datos.
+Consulta del 7 de diciembre de 2026.
+\url{https://huggingface.co/datasets/Duranishhh/baches-carreteras}
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{{Bisman-Singh-Dev}}{2026}]{Bisman_Pothole_2026}
+\begin{botherref}
+\oauthor{\bsnm{{Bisman-Singh-Dev}}}:
+{YOLO-Pothole-Detection-Model}.
+GitHub, repositorio de c{\'o}digo, datos y pesos.
+Revisi{\'o}n bd8238b
+(2026).
+\url{https://github.com/Bisman-Singh-Dev/YOLO-Pothole-Detection-Model}
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2026a}]{Chen_HRP4K}
 \begin{barticle}
 \bauthor{\bsnm{Chen}, \binits{H.}},
 \bauthor{\bsnm{Tu}, \binits{Z.}},
@@ -141,39 +235,21 @@ Consulta del 16 de diciembre de 2026.
 \end{barticle}
 \endbibitem
 
-%%% 7
-\bibitem[\protect\citeauthoryear{Studer et~al.}{2021}]{Studer_2021}
-\begin{barticle}
-\bauthor{\bsnm{Studer}, \binits{S.}},
-\bauthor{\bsnm{Bui}, \binits{T.B.}},
-\bauthor{\bsnm{Drescher}, \binits{C.}},
-\bauthor{\bsnm{Hanuschkin}, \binits{A.}},
-\bauthor{\bsnm{Winkler}, \binits{L.}},
-\bauthor{\bsnm{Peters}, \binits{S.}},
-\bauthor{\bsnm{M{\"u}ller}, \binits{K.-R.}}:
-\batitle{Towards {CRISP-ML(Q)}: A machine learning process model with quality
-  assurance methodology}.
-\bjtitle{Machine Learning and Knowledge Extraction}
-\bvolume{3}(\bissue{2}),
-\bfpage{392}--\blpage{413}
-(\byear{2021})
-\doiurl{10.3390/make3020020}
-\end{barticle}
-\endbibitem
-
-%%% 8
-\bibitem[\protect\citeauthoryear{{Duranishhh}}{}]{Duranishhh_Baches}
+%%% 13
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2026b}]{HRPZenodo}
 \begin{botherref}
-\oauthor{\bsnm{{Duranishhh}}}:
-Baches en carreteras: 4.719 im{\'a}genes con 7.340 baches marcados.
-Hugging Face, conjunto de datos.
-Consultado el 7 de diciembre de 2026. Im{\'a}genes y etiquetas redistribuidas
-  desde Bisman-Singh-Dev; v{\'e}ase la ficha para procedencia y limitaciones.
-\url{https://huggingface.co/datasets/Duranishhh/baches-carreteras}
+\oauthor{\bsnm{Chen}, \binits{H.}},
+\oauthor{\bsnm{Tu}, \binits{Z.}},
+\oauthor{\bsnm{Ye}, \binits{J.}},
+\oauthor{\bsnm{Zhao}, \binits{Y.}}:
+{HRP4K}.
+Zenodo, conjunto de datos, versi{\'o}n 1.01
+(2026).
+\doiurl{10.5281/zenodo.21941931}
 \end{botherref}
 \endbibitem
 
-%%% 9
+%%% 14
 \bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO_formato}
 \begin{botherref}
 \oauthor{\bsnm{{Ultralytics}}}:
@@ -184,13 +260,156 @@ Formato de las anotaciones de detecci{\'o}n. Consulta del 16 de diciembre de
 \end{botherref}
 \endbibitem
 
-%%% 10
-\bibitem[\protect\citeauthoryear{{scikit-learn developers}}{}]{Grupos}
+%%% 15
+\bibitem[\protect\citeauthoryear{Roberts et~al.}{2017}]{Roberts2017}
+\begin{barticle}
+\bauthor{\bsnm{Roberts}, \binits{D.R.}},
+\bauthor{\bsnm{Bahn}, \binits{V.}},
+\bauthor{\bsnm{Ciuti}, \binits{S.}},
+\bauthor{\bsnm{Boyce}, \binits{M.S.}},
+\bauthor{\bsnm{Elith}, \binits{J.}},
+\bauthor{\bsnm{Guillera-Arroita}, \binits{G.}},
+\bauthor{\bsnm{Hauenstein}, \binits{S.}},
+\bauthor{\bsnm{Lahoz-Monfort}, \binits{J.J.}},
+\bauthor{\bsnm{Schr{\"o}der}, \binits{B.}},
+\bauthor{\bsnm{Thuiller}, \binits{W.}},
+\bauthor{\bsnm{Warton}, \binits{D.I.}},
+\bauthor{\bsnm{Wintle}, \binits{B.A.}},
+\bauthor{\bsnm{Hartig}, \binits{F.}},
+\bauthor{\bsnm{Dormann}, \binits{C.F.}}:
+\batitle{Cross-validation strategies for data with temporal, spatial,
+  hierarchical, or phylogenetic structure}.
+\bjtitle{Ecography}
+\bvolume{40}(\bissue{8}),
+\bfpage{913}--\blpage{929}
+(\byear{2017})
+\doiurl{10.1111/ecog.02881}
+\end{barticle}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Jocher et~al.}{2026}]{Jocher_2026}
 \begin{botherref}
-\oauthor{\bsnm{{scikit-learn developers}}}:
-Cross-validation: evaluating estimator performance.
-Secci{\'o}n sobre datos agrupados. Consulta del 16 de diciembre de 2026.
-\url{https://scikit-learn.org/stable/modules/cross_validation.html}
+\oauthor{\bsnm{Jocher}, \binits{G.}},
+\oauthor{\bsnm{Qiu}, \binits{J.}},
+\oauthor{\bsnm{Liu}, \binits{M.}},
+\oauthor{\bsnm{Lyu}, \binits{S.}},
+\oauthor{\bsnm{Akyon}, \binits{F.C.}},
+\oauthor{\bsnm{Kalfaoglu}, \binits{M.E.}}:
+Ultralytics {YOLO26}: Unified Real-Time End-to-End Vision Models.
+Prepublicaci{\'o}n
+(2026).
+\doiurl{10.48550/arXiv.2606.03748}
+\end{botherref}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO26_doc}
+\begin{botherref}
+\oauthor{\bsnm{{Ultralytics}}}:
+{YOLO26} Models, Benchmarks and Usage Examples.
+Consulta del 16 de diciembre de 2026.
+\url{https://docs.ultralytics.com/models/yolo26/}
+\end{botherref}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{{Ultralytics}}{2026}]{Ultralytics_2026}
+\begin{botherref}
+\oauthor{\bsnm{{Ultralytics}}}:
+Ultralytics {YOLO}, versi{\'o}n 8.4.208.
+Software y c{\'o}digo fuente.
+Versi{\'o}n v8.4.208, commit 675c556. Consultado el 7 de diciembre de 2026
+(2026).
+\url{https://github.com/ultralytics/ultralytics/tree/v8.4.208}
+\end{botherref}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Abbas et~al.}{2026}]{Abbas2026}
+\begin{barticle}
+\bauthor{\bsnm{Abbas}, \binits{S.}},
+\bauthor{\bsnm{Shawon}, \binits{M.T.I.}},
+\bauthor{\bsnm{Qamar}, \binits{S.}},
+\bauthor{\bsnm{Adeel}, \binits{M.}}:
+\batitle{Evaluating {YOLO26s} for multi-class pavement crack detection: A
+  lightweight approach for sustainable edge deployment}.
+\bjtitle{Sensors}
+\bvolume{26}(\bissue{16}),
+\bfpage{5113}
+(\byear{2026})
+\doiurl{10.3390/s26165113}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Prechelt}{1998}]{Prechelt1998}
+\begin{barticle}
+\bauthor{\bsnm{Prechelt}, \binits{L.}}:
+\batitle{Automatic early stopping using cross validation: quantifying the
+  criteria}.
+\bjtitle{Neural Networks}
+\bvolume{11}(\bissue{4}),
+\bfpage{761}--\blpage{767}
+(\byear{1998})
+\doiurl{10.1016/S0893-6080(98)00010-0}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Almutairi et~al.}{2026}]{Almutairi2026}
+\begin{barticle}
+\bauthor{\bsnm{Almutairi}, \binits{A.}},
+\bauthor{\bsnm{Alharbi}, \binits{A.}},
+\bauthor{\bsnm{Alqahtani}, \binits{G.}},
+\bauthor{\bsnm{Alammari}, \binits{S.}},
+\bauthor{\bsnm{Alsobhi}, \binits{A.}}:
+\batitle{Salem: An {Edge-AI}-enabled connected dashcam system for real-time
+  pothole detection and road monitoring}.
+\bjtitle{Electronics}
+\bvolume{15}(\bissue{24}),
+\bfpage{5874}
+(\byear{2026})
+\doiurl{10.3390/electronics15245874}
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{{Ultralytics}}{}]{YOLO_aug}
+\begin{botherref}
+\oauthor{\bsnm{{Ultralytics}}}:
+{YOLO} Data Augmentation Guide.
+Consulta del 16 de diciembre de 2026.
+\url{https://docs.ultralytics.com/guides/yolo-data-augmentation/}
+\end{botherref}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Everingham et~al.}{2010}]{Everingham_2010}
+\begin{barticle}
+\bauthor{\bsnm{Everingham}, \binits{M.}},
+\bauthor{\bsnm{Van~Gool}, \binits{L.}},
+\bauthor{\bsnm{Williams}, \binits{C.K.I.}},
+\bauthor{\bsnm{Winn}, \binits{J.}},
+\bauthor{\bsnm{Zisserman}, \binits{A.}}:
+\batitle{The {Pascal} visual object classes ({VOC}) challenge}.
+\bjtitle{International Journal of Computer Vision}
+\bvolume{88}(\bissue{2}),
+\bfpage{303}--\blpage{338}
+(\byear{2010})
+\doiurl{10.1007/s11263-009-0275-4}
+\end{barticle}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Lin and Doll{\'a}r}{}]{COCOeval}
+\begin{botherref}
+\oauthor{\bsnm{Lin}, \binits{T.-Y.}},
+\oauthor{\bsnm{Doll{\'a}r}, \binits{P.}}:
+{Microsoft COCO API}: {COCOeval}.
+C{\'o}digo de evaluaci{\'o}n de detecciones.
+Consulta del 20 de diciembre de 2026.
+\url{https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py}
 \end{botherref}
 \endbibitem
 
